@@ -80,7 +80,7 @@ sequenceDiagram
 ## 5. Observability design
 
 - Offline: structured JSON logs (event names, counts, latencies), OpenTelemetry tracer spans in policy search and workflow helpers; SSE events provide per-step latency for tool calls.
-- Live (authored, unverified): `APPLICATIONINSIGHTS_CONNECTION_STRING` passed to containers; planned exporters for Python OpenTelemetry and `Azure.Monitor.OpenTelemetry.AspNetCore`; correlation id propagated from browser through BFF to .NET `X-Correlation-Id` and audit records. **Gap:** end-to-end exporter wiring and trace screenshots are not completed (see limitations).
+- Live (wired, live export unverified): every container receives `APPLICATIONINSIGHTS_CONNECTION_STRING` from Bicep. `agent-api` and `policy-mcp` call `configure_observability(...)` -> `azure.monitor.opentelemetry.configure_azure_monitor` when the variable is set, and `ops-service` calls `AddOpenTelemetry().UseAzureMonitor(...)` only when configured (no exporter in local/offline runs). Configuration gating/failure handling is unit-tested (Python) and the .NET app compiles/starts without the variable; correlation id propagates from browser through BFF to .NET `X-Correlation-Id` and audit records. **Gap:** actual trace arrival in Application Insights is unverified until Azure deployment.
 
 ## 6. Design decisions
 

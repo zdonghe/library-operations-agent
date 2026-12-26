@@ -11,13 +11,51 @@ offline environments never require Azure SDK credentials.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
+import inspect
 import math
 from collections.abc import Callable, Sequence
 from itertools import pairwise
 from typing import Any, Protocol
+from urllib.parse import urlparse
 
 from library_ops_common.text import tokenize
+
+
+def _openai_v1_base_url(endpoint: str) -> str | None:
+    """Return the OpenAI v1 base URL for Microsoft Foundry endpoints, else None.
+
+    Azure AI Foundry account endpoints (``https://<account>.services.ai.azure.com``) and
+    project endpoints expose an OpenAI-compatible v1 route under ``/openai/v1/`` using
+    ``https://ai.azure.com/.default`` tokens. Classic Azure OpenAI endpoints continue to
+    use ``AsyncAzureOpenAI`` with the ``cognitiveservices.azure.com`` audience.
+    """
+
+    stripped = endpoint.strip().rstrip("/")
+    parsed = urlparse(stripped)
+    if parsed.scheme != "https" or not parsed.netloc:
+        return None
+    path = parsed.path.rstrip("/")
+    if path.endswith("/openai/v1"):
+        return f"{parsed.scheme}://{parsed.netloc}{path}/"
+    host = parsed.netloc.lower()
+    if host.endswith(".services.ai.azure.com"):
+        return f"{parsed.scheme}://{parsed.netloc}/openai/v1/"
+    return None
+
+
+def _async_key_provider(token_provider: Callable[[], Any]) -> Callable[[], Any]:
+    async def resolve() -> str:
+        if inspect.iscoroutinefunction(token_provider):
+            value = await token_provider()
+        else:
+            value = await asyncio.to_thread(token_provider)
+        if inspect.isawaitable(value):
+            value = await value
+        return str(value)
+
+    return resolve
 
 
 class Embedder(Protocol):
@@ -91,11 +129,17 @@ class HashingEmbedder:
 
 
 class AzureOpenAIEmbedder:
-    """Embeddings from an Azure OpenAI-compatible deployment using Entra ID.
+    """Embeddings from an Azure OpenAI or Microsoft Foundry deployment using Entra ID.
 
     ``token_provider`` is injected so callers can choose ``DefaultAzureCredential``
     (local developer ``az login``) or ``ManagedIdentityCredential`` (Container Apps).
     No API keys are accepted or stored. Live verification is pending Azure access.
+
+    - Classic ``*.openai.azure.com`` / ``*.cognitiveservices.azure.com`` endpoints use
+      ``AsyncAzureOpenAI`` (azure_endpoint + api-version, deployment path).
+    - Microsoft Foundry ``*.services.ai.azure.com`` (account or project) endpoints use the
+      official OpenAI-compatible ``/openai/v1/`` route with the ``ai.azure.com`` audience,
+      matching ``AIProjectClient.get_openai_client()``.
     """
 
     def __init__(
@@ -124,21 +168,38 @@ class AzureOpenAIEmbedder:
 
     def _get_client(self) -> Any:
         if self._client is None:
-            from openai import AsyncAzureOpenAI
-
             token_provider = self._token_provider
-            if token_provider is None:
-                from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            v1_base_url = _openai_v1_base_url(self._endpoint)
+            if v1_base_url is not None:
+                from openai import AsyncOpenAI
 
-                token_provider = get_bearer_token_provider(
-                    DefaultAzureCredential(),
-                    "https://cognitiveservices.azure.com/.default",
+                if token_provider is None:
+                    from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+
+                    token_provider = get_bearer_token_provider(
+                        DefaultAzureCredential(),
+                        "https://ai.azure.com/.default",
+                    )
+                # Injected providers may be sync (existing callers) or async; the wrapper adapts both.
+                self._client = AsyncOpenAI(
+                    base_url=v1_base_url,
+                    api_key=_async_key_provider(token_provider),
                 )
-            self._client = AsyncAzureOpenAI(
-                azure_endpoint=self._endpoint,
-                api_version=self._api_version,
-                azure_ad_token_provider=token_provider,
-            )
+            else:
+                from openai import AsyncAzureOpenAI
+
+                if token_provider is None:
+                    from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+
+                    token_provider = get_bearer_token_provider(
+                        DefaultAzureCredential(),
+                        "https://cognitiveservices.azure.com/.default",
+                    )
+                self._client = AsyncAzureOpenAI(
+                    azure_endpoint=self._endpoint,
+                    api_version=self._api_version,
+                    azure_ad_token_provider=token_provider,
+                )
         return self._client
 
     async def embed_texts(self, texts: Sequence[str]) -> list[list[float]]:

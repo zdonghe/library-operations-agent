@@ -8,6 +8,11 @@ Usage:
     uv run python scripts/provision-agents/provision_foundry_agent.py --dry-run
     uv run python scripts/provision-agents/provision_foundry_agent.py \\
         --evidence docs/evidence/m3-foundry-agent.json
+
+Live mode resolves the Azure AI Search project connection created by Bicep
+(`foundrySearchConnection`) by listing project connections and matching
+`AZURE_AI_SEARCH_ENDPOINT`; set `AZURE_AI_SEARCH_PROJECT_CONNECTION_ID` explicitly if
+multiple search connections match. Live execution remains unverified until Azure access exists.
 """
 
 from __future__ import annotations
@@ -18,6 +23,7 @@ import os
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 POLICY_AGENT_INSTRUCTIONS = """You are the library policy Q&A assistant for a synthetic university library proof-of-concept.
 You may use ONLY the attached Azure AI Search index of current library policy sections.
@@ -63,26 +69,69 @@ def _build_definition(settings: dict[str, str]) -> Any:
     )
 
 
+def _host(url: str) -> str:
+    parsed = urlparse(url.strip())
+    return parsed.netloc.lower() or url.strip().lower().rstrip("/")
+
+
+def _resolve_search_connection_id(project: Any, search_endpoint: str) -> str:
+    """Resolve the Foundry project Azure AI Search connection created by Bicep.
+
+    ``AZURE_AI_SEARCH_PROJECT_CONNECTION_ID`` can be supplied explicitly (for example from the
+    ``foundrySearchConnectionId`` Bicep output). Otherwise list project connections of type
+    Azure AI Search and match the configured search endpoint host. This avoids a manual portal step.
+    """
+
+    from azure.ai.projects.models import ConnectionType
+
+    connections = list(project.connections.list(connection_type=ConnectionType.AZURE_AI_SEARCH))
+    if search_endpoint:
+        endpoint_host = _host(search_endpoint)
+        matches = [conn for conn in connections if _host(str(getattr(conn, "target", ""))) == endpoint_host]
+    else:
+        matches = connections
+    if len(matches) == 1:
+        connection = matches[0]
+        connection_id = getattr(connection, "id", None) or getattr(connection, "name", None)
+        if not connection_id:
+            raise RuntimeError("Foundry Azure AI Search connection has neither id nor name.")
+        return str(connection_id)
+    if not matches:
+        raise RuntimeError(
+            "No Foundry project connection of type Azure AI Search matched "
+            f"{search_endpoint or '<any endpoint>'}. Check the Bicep connection deployment "
+            "(foundrySearchConnection) and AZURE_AI_SEARCH_PROJECT_CONNECTION_ID."
+        )
+    names = ", ".join(str(getattr(conn, "name", "<unnamed>")) for conn in matches)
+    raise RuntimeError(
+        f"Multiple Foundry Azure AI Search connections matched ({names}); "
+        "set AZURE_AI_SEARCH_PROJECT_CONNECTION_ID explicitly."
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--evidence", default="docs/evidence/m3-foundry-agent.json")
     args = parser.parse_args(argv)
 
+    endpoint = os.environ.get("FOUNDRY_PROJECT_ENDPOINT", "").strip()
+    search_endpoint = os.environ.get("AZURE_AI_SEARCH_ENDPOINT", "").strip()
     required = {
-        "endpoint": os.environ.get("FOUNDRY_PROJECT_ENDPOINT", "").strip(),
+        "endpoint": endpoint,
         "model": os.environ.get("FOUNDRY_CHAT_MODEL", "").strip(),
         "agent_name": os.environ.get("FOUNDRY_POLICY_AGENT_NAME", "library-policy-qa").strip(),
         "index_name": os.environ.get("AZURE_AI_SEARCH_INDEX", "library-policy-sections").strip(),
-        "connection_id": os.environ.get("AZURE_AI_SEARCH_PROJECT_CONNECTION_ID", "").strip(),
     }
-    missing = [name for name, value in required.items() if not value]
+    connection_id = os.environ.get("AZURE_AI_SEARCH_PROJECT_CONNECTION_ID", "").strip()
     plan: dict[str, Any] = {
         "agentName": required["agent_name"],
         "model": required["model"],
-        "projectEndpointHost": required["endpoint"].split("//")[-1].split("/")[0] if required["endpoint"] else "",
+        "projectEndpointHost": _host(required["endpoint"]) if required["endpoint"] else "",
+        "searchEndpointHost": _host(search_endpoint) if search_endpoint else "",
         "searchIndex": required["index_name"],
-        "searchConnectionConfigured": bool(required["connection_id"]),
+        "searchConnectionConfigured": bool(connection_id),
+        "searchConnectionResolution": "env" if connection_id else "project-connections-list",
         "tool": "azure_ai_search (vector_semantic_hybrid, top_k=5)",
         "instructionsCharacters": len(POLICY_AGENT_INSTRUCTIONS),
         "hasWriteTools": False,
@@ -92,6 +141,9 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(plan, indent=2))
         print("Dry run only: no Azure call was made and no agent was created.", file=sys.stderr)
         return 0
+    missing = [name for name, value in required.items() if not value]
+    if not connection_id and not search_endpoint:
+        missing.append("AZURE_AI_SEARCH_ENDPOINT")
     if missing:
         plan["status"] = "blocked"
         plan["missingConfiguration"] = missing
@@ -106,12 +158,17 @@ def main(argv: list[str] | None = None) -> int:
         from azure.identity import DefaultAzureCredential
 
         project = AIProjectClient(endpoint=required["endpoint"], credential=DefaultAzureCredential())
-        definition = _build_definition(required)
+        if not connection_id:
+            connection_id = _resolve_search_connection_id(project, search_endpoint)
+            plan["connectionResolvedFrom"] = "foundry-project-connections"
+        definition_settings = {**required, "connection_id": connection_id}
+        definition = _build_definition(definition_settings)
         created = project.agents.create_version(
             agent_name=required["agent_name"],
             definition=definition,
             description="Library policy Q&A prompt agent with Azure AI Search tool (synthetic PoC, no write tools).",
         )
+        plan["searchConnectionId"] = connection_id
         plan["status"] = "succeeded"
         plan["agentVersion"] = str(created.version)
         plan["createdAt"] = created.created_at.isoformat() if getattr(created, "created_at", None) else None

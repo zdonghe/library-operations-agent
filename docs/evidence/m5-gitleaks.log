@@ -1,2 +1,4 @@
-12:33AM INF scanned ~5154217 bytes (5.15 MB) in 554ms
-12:33AM INF no leaks found
+Gitleaks directory scan: exit=0
+2:55PM INF 18 commits scanned.
+2:55PM INF scanned ~3017801 bytes (3.02 MB) in 679ms
+2:55PM INF no leaks found

@@ -27,7 +27,7 @@ Exact command for code stats after commit: `git ls-files | ...` (see git history
 |---|---|---|---|---|
 | .NET unit (`LibraryOps.UnitTests`) | 24 | 0 | 0 | `docs/evidence/m1-dotnet-tests.log` |
 | .NET integration (`LibraryOps.IntegrationTests`, SQL Server Testcontainer, real Kestrel API + MCP Streamable HTTP) | 28 | 0 | 0 | `docs/evidence/m1-dotnet-tests.log` |
-| Python unit/offline (`policy-mcp`, `library-ops-common`, `agent-api`) | 73 | 0 | 6 (full-stack needs running stack) | `docs/evidence/m3-python-tests.log` |
+| Python unit/offline (`policy-mcp`, `library-ops-common`, `agent-api`) | 83 | 0 | 6 (full-stack needs running stack) | `docs/evidence/m5-live-readiness-python-tests.log` |
 | Python full-stack against Docker Compose | 6 | 0 | 0 | `docs/evidence/m5-full-stack-pytest.log` |
 | Web unit (Vitest + RTL) | 12 | 0 | 0 | `docs/evidence/m4-web-tests.log` |
 | Web E2E (Playwright, Chromium, full compose stack, axe on 2 flows) | 4 | 0 | 0 | `docs/evidence/m4-playwright-e2e.log`, `.json` |
@@ -39,7 +39,7 @@ Coverage (local, collected with Coverlet / pytest-cov / Vitest v8):
 |---|---|---|---|---|
 | .NET integration run (Domain+Application+Infrastructure+Api, includes generated migrations) | 69.06% lines (3056/4425) | 35.52% | n/a | `docs/evidence/m1-dotnet-coverage.json` |
 | .NET unit-only run (Domain+Application) | 41.26% lines (678/1643) | 44.00% | n/a | `docs/evidence/m1-dotnet-coverage.json` |
-| Python | 75.85% statements (2020/2663) | n/a | n/a | `docs/evidence/m3-python-coverage.json` |
+| Python | 76.95% statements (2096/2724) | n/a | n/a | `docs/evidence/m5-live-readiness-python-coverage.json` |
 | Web | 86.30% statements, 86.18% lines | 78.57% | 83.75% | `docs/evidence/m4-web-coverage.json` |
 
 ## 3. Retrieval evaluation (offline local emulator, 37 queries, top_k=5, as_of 2026-12-25)

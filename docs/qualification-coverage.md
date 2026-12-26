@@ -6,7 +6,7 @@ Mapping of each line in `job_details.md` / the job posting to repository evidenc
 
 | Posting line | Evidence in this repo | Status / honest gap |
 |---|---|---|
-| Python | `apps/agent-api` (FastAPI, Pydantic v2, Agent Framework), `apps/policy-mcp`, `libs/library-ops-common`, eval/red-team scripts; 73 pytest passed + 6 full-stack | Verified local |
+| Python | `apps/agent-api` (FastAPI, Pydantic v2, Agent Framework), `apps/policy-mcp`, `libs/library-ops-common`, eval/red-team scripts; 83 pytest passed + 6 full-stack | Verified local |
 | C#/.NET | `apps/ops-service` 6 projects on .NET 10 (Domain, Application, Infrastructure, Api, UnitTests, IntegrationTests); 24 unit + 28 integration tests | Verified local (interview: foundational; built with AI-assisted tooling and reviewed/tested; must be able to explain code) |
 | TypeScript/JavaScript with React | `apps/web` React 19 + TypeScript 5.9 + Vite; 12 Vitest + 4 Playwright E2E; axe 0 violations | Verified local |
 | Object-oriented programming | Domain aggregates `Fine`, `Loan`, `WaiverRequest`, `Approval`, `WaiverExecution`, `AuditEvent`, value objects `Money`, IDs, `PolicyCitation`, EF configurations | Verified by unit + integration tests |
@@ -49,7 +49,7 @@ Mapping of each line in `job_details.md` / the job posting to repository evidenc
 | M2 Azure AI Search index/retrieval live | Offline corpus/MCP/eval verified; **live search blocked** |
 | M3 Foundry Agent Service live; live Prompt Shields | Offline workflow/approval/restart/resume verified; **live Foundry/Shields blocked** |
 | M4 peer usability sessions | **Gap: 0 sessions** (protocol provided, not fabricated); UI/E2E/axe verified |
-| M5 Azure deploy, OIDC, App Insights traces, cost | Bicep/azd/CI authored; **deploy/traces/cost live blocked**; Application Insights runtime exporter wiring incomplete |
+| M5 Azure deploy, OIDC, App Insights traces, cost | Bicep/azd/CI authored, compiled/linted; Foundry Search connection + operator RBAC + SQL grant wrapper + exporter wiring implemented and offline-tested; **deploy/traces/cost live blocked** |
 | M6 live evaluation/red-team | Offline golden 86/88 + 21 probes 0 success verified; **live eval/red-team blocked** |
 | M7 consulting docs/demo | Docs written; demo video **gap** (script provided); resume bullets partially placeholdered |
 | M8 optional stretch | Not started (correctly; core live gates blocked) |

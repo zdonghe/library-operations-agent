@@ -8,6 +8,7 @@ import os
 import uvicorn
 
 from agent_api.app import create_app
+from library_ops_common.observability import configure_observability
 
 
 def main() -> None:
@@ -15,6 +16,7 @@ def main() -> None:
         level=os.environ.get("LOG_LEVEL", "INFO").upper(),
         format='{"level":"%(levelname)s","logger":"%(name)s","message":"%(message)s"}',
     )
+    configure_observability("library-agent-api")
     app = create_app()
     host = os.environ.get("AGENT_API_HOST", "127.0.0.1")
     port = int(os.environ.get("AGENT_API_PORT", "8080"))
