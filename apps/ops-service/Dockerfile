@@ -15,7 +15,7 @@ COPY data/seed/ ./data/seed/
 RUN dotnet publish apps/ops-service/src/LibraryOps.Api/LibraryOps.Api.csproj \
     -c Release -o /app/publish --no-restore /p:UseAppHost=false /p:OpenApiGenerateDocuments=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8092 \
     ASPNETCORE_ENVIRONMENT=Production \
