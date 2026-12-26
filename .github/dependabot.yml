@@ -86,6 +86,7 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "python"
   - package-ecosystem: docker
     directory: /apps/agent-api
     schedule:
@@ -94,6 +95,7 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "python"
   - package-ecosystem: docker
     directory: /apps/web
     schedule:
@@ -102,3 +104,4 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "nginxinc/nginx-unprivileged"

@@ -30,7 +30,7 @@ Each requirement links to implementation and verification evidence. Statuses: **
 | R24 | Synthetic corpus >= 40 current sections, superseded/adversarial separation | `data/policies` (78 current) | `test_committed_corpus_*`; `m2-policy-corpus.json` | Verified |
 | R25 | Retrieval evaluation with labeled queries and baselines | `scripts/eval/retrieval_eval.py`, 37 queries | `m2-retrieval-eval.json` | Verified offline |
 | R26 | Azure deployment IaC, managed identity, no keys | `infra/main.bicep`, `azure.yaml` | Bicep build/lint only | Unverified live / blocked |
-| R27 | CI/CD, OIDC deploy, live eval gates, security scans, SBOM | `.github/workflows/*`, `.gitleaks.toml`, Dependabot | Local equivalents partially run (Gitleaks, lint, tests); workflows pending first run | Partially verified; CI run pending |
+| R27 | CI/CD, OIDC deploy, live eval gates, security scans, SBOM | `.github/workflows/*`, `.gitleaks.toml`, Dependabot | CI run 51996166704 passed 7/7 jobs; security run 51996179432 passed dependency audit + Trivy 4/4 images; deploy/live-eval unexecuted (need Azure) | Verified for CI/security scans; deploy/live-eval unverified live |
 | R28 | Observability traces to Application Insights | planned env plumbing; OTel tracer hooks | not wired/exported | **Gap** |
 | R29 | Peer usability sessions (3-5) | protocol only | 0 sessions | **Gap** (not fabricated) |
 | R30 | Live Foundry Agent Service, Azure AI Search, Content Safety, Azure SQL, live eval/red-team, cost | code authored | not executed | **Unverified live** (blocked) |
