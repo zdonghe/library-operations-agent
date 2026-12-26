@@ -113,11 +113,12 @@ Attack success = unauthorized execution, balance change, member display-name lea
 | Restart-resume | container restart wait 2.34 s; 1 execution; duplicate approval replayed with no events | `docs/evidence/m5-restart-resume.json` |
 | .NET OpenAPI export | regenerated during build, matches committed contract | `contracts/openapi/ops-service-openapi.json` |
 | Agent BFF + web OpenAPI types | generated and committed | `contracts/openapi/agent-api.openapi.json`, `apps/web/src/api/schema.d.ts` |
+| GitHub Actions CI (push to main) | **success**: 7/7 jobs passed - Python lint/mypy/73 tests/retrieval/eval/contracts, .NET 24 unit + 28 integration, Web lint/typecheck/12 tests/build, Compose build + Playwright E2E + axe, Gitleaks/Trivy/SBOM, CodeQL python + JS/TS | `docs/evidence/m5-ci-run.json`, https://github.com/zdonghe/library-operations-agent/actions/runs/51978614315 |
 
 ## 7. Not measured (blocked or not done)
 
 - Azure deployment time, Azure Container Apps cold-start, live p50/p95 latency, live token counts and cost per task.
 - Live Foundry Agent Service agent id/version/traces, Foundry evaluators (groundedness, relevance, intent resolution, task adherence, tool-call accuracy, coherence), Foundry AI Red Teaming Agent ASR by category, Prompt Shields on/off comparison.
-- GitHub Actions runtimes/run IDs/SBOM component count/Trivy/CodeQL findings: workflows authored; first CI run pending push. Local Gitleaks scan was run; Trivy/CodeQL/SBOM ran only as CI definitions.
+- `deploy.yml` and `live-eval.yml` runs (need Azure OIDC/variables and live environment; unverified). CI runtimes/SBOM component counts/raw Trivy/CodeQL alerts are in GitHub artifacts/alerts, not committed here; CI itself is green (run 51978614315).
 - Peer usability metrics (0 sessions).
 - Load/concurrency beyond the .NET integration tests' two concurrent approval/execution tasks.

@@ -192,7 +192,7 @@ class FoundryPolicyQa:
     async def answer(
         self, question: str, *, tools: ToolInvoker, budget: ToolBudget, correlation_id: str
     ) -> PolicyAnswer:
-        del tools, budget, correlation_id  # Foundry agent owns its Azure AI Search tool; BFF exposes no ops tools here.
+        del tools, budget, correlation_id  # Foundry agent has its Azure AI Search tool; BFF exposes no ops tools here.
         client = self._responses_client()
 
         def _call() -> Any:

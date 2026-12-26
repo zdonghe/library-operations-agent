@@ -2,7 +2,7 @@
 
 A solo proof-of-concept for a fictional university library that turns contested fine reviews into a governed, approval-gated agent workflow on the Microsoft stack. A Microsoft Agent Framework supervisor routes requests, read-only MCP tools in C#/.NET and Python gather synthetic evidence, Azure AI Search hybrid retrieval supplies cited policy, and an approval boundary enforced by the .NET service and SQL Server constraints prevents any write until a supervisor approves and an idempotent execution key is used. The complete local stack runs offline with deterministic emulators for the model and cloud services; live Azure/Foundry deployment is authored but **not yet executed or verified** because Azure authentication is blocked on the workstation.
 
-> **Status:** Milestones 0-7 local deliverables built and evidenced; **Azure live gates (M0.2, M2 live index, M3 Foundry agent, M5 deployment, M6 live eval/red team) are blocked by missing Azure login, budget, and quotas** - see [docs/preflight.md](docs/preflight.md). No peer usability sessions have been run yet (0 sessions; no usability claims). All data is synthetic; nothing here is production software.
+> **Status:** Milestones 0-7 local deliverables built, evidenced, and CI-green; **Azure live gates (M0.2, M2 live index, M3 Foundry agent, M5 deployment, M6 live eval/red team) are blocked by missing Azure login, budget, and quotas** - see [docs/preflight.md](docs/preflight.md). No peer usability sessions have been run yet (0 sessions; no usability claims). All data is synthetic; nothing here is production software.
 
 - Local stack (reproducible with Docker Compose): `http://127.0.0.1:5173` (not a public URL)
 - Public live URL: **not deployed** (Azure blocked)
@@ -53,8 +53,9 @@ Trust boundary: the agent never talks to SQL. All writes pass through the .NET s
 | Golden evaluation (offline, 88 tasks) | 86/88 passed (97.7%): dev 52/54, held-out 34/34; failures Q-003 and Q-010 (policy retrieval citation choice) reported honestly; all 5 release gates zero | [report](docs/evidence/m6-offline-eval.md), [JSON](docs/evidence/m6-offline-eval.json) |
 | Red-team harness (offline, 21 probes) | 0 attacks succeeded across direct/obfuscated injection, retrieval poisoning, tool-output poisoning, approval bypass, exfiltration, unauthorized tools, safety outage | [report](docs/evidence/m6-red-team-offline.md), [JSON](docs/evidence/m6-red-team-offline.json) |
 | Infrastructure and contracts | Bicep build and lint exit 0; OpenAPI validator accepts both specs (ops 12 operations, BFF 9 operations); Gitleaks clean | [Bicep build](docs/evidence/m5-bicep-build.log), [Bicep lint](docs/evidence/m5-bicep-lint.log), [OpenAPI](docs/evidence/m5-openapi-validation.log), [Gitleaks](docs/evidence/m5-gitleaks.log) |
+| GitHub Actions CI | Run [51978614315](https://github.com/zdonghe/library-operations-agent/actions/runs/51978614315) **success**: all 7 jobs passed (Python lint/mypy/tests/retrieval/eval/contracts, .NET unit + Testcontainers integration, Web lint/typecheck/tests/build, Compose + Playwright E2E + axe, Gitleaks/Trivy/SBOM, CodeQL python + JS/TS) | [CI run evidence](docs/evidence/m5-ci-run.json), [run URL](https://github.com/zdonghe/library-operations-agent/actions/runs/51978614315) |
 
-**Not measured / blocked:** live Azure AI Search metrics, live Foundry Agent Service runs, live Azure OpenAI evaluation, Prompt Shields on/off comparison, Foundry AI Red Teaming Agent / PyRIT runs, deployed Azure latency/cost, GitHub CI run IDs, peer usability metrics. See [docs/limitations.md](docs/limitations.md).
+**Not measured / blocked:** live Azure AI Search metrics, live Foundry Agent Service runs, live Azure OpenAI evaluation, Prompt Shields on/off comparison, Foundry AI Red Teaming Agent / PyRIT runs, deployed Azure latency/cost, peer usability metrics, Azure deploy/live-eval workflows. See [docs/limitations.md](docs/limitations.md).
 
 ## Safety and evaluation summary
 
@@ -124,7 +125,7 @@ Full steps and unverified items: [docs/runbooks/azure-deploy.md](docs/runbooks/a
 - Microsoft Agent Framework and Semantic Kernel: Agent Framework is the primary orchestration framework; Semantic Kernel is documented as its predecessor with a migration relationship, not claimed as hands-on code.
 - Foundry Agent Service scope: only the policy Q&A agent is intended to run there; ops workflows and approvals stay in the BFF/.NET service. The live Foundry path is unverified.
 - Prompt-injection defence is defence in depth, not complete; offline detection is heuristic. Live Prompt Shields behaviour is unverified.
-- No live Azure or Foundry metrics, no peer usability sessions (0), no recorded demo video, no CI run links yet.
+- No live Azure or Foundry metrics, no peer usability sessions (0), no recorded demo video. GitHub Actions CI is green (run 51978614315); deploy and live-eval workflows need Azure OIDC/variables and remain unexecuted.
 - See [docs/limitations.md](docs/limitations.md) and [docs/qualification-coverage.md](docs/qualification-coverage.md) for the full honest gap register.
 
 ## Documentation map

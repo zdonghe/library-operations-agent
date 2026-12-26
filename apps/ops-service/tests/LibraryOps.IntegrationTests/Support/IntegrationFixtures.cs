@@ -262,7 +262,7 @@ public sealed class ManualTimeProvider : TimeProvider
 }
 
 /// <summary>
-/// Owns one isolated SQL Server database per test (created from the shared container)
+/// Manages one isolated SQL Server database per test (created from the shared container)
 /// and provides a service provider wired to the real Infrastructure layer.
 /// </summary>
 public sealed class TestDatabase : IAsyncDisposable

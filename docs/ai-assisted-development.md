@@ -75,7 +75,8 @@ IBM's candidate AI policy permits AI for resume clarity, interview preparation, 
   - Bicep linter warnings (unused var, invalid App Insights ForceHttps, ACR anonymousPull, hostingMode casing, hardcoded blob suffix, unnecessary interpolation) fixed to clean build.
   - Docker compose ops-service needed migrations on startup (seeding would fail on empty SQL); added `MigrateOnStartup` option and set in compose/Bicep.
   - Gitleaks first run flagged third-party files in `.venv` and synthetic fixture text in generated evidence; added documented allowlist excluding non-committed dependency trees and generated evidence (not source `.env`).
-- Not done: live Azure deployment, live Application Insights exporter wiring, CI run verification (pending push), Trivy/CodeQL/SBOM local runs.
+- First GitHub Actions main CI run (51904153227) passed Python, .NET, Web, E2E, CodeQL but failed security job setup because `aquasecurity/trivy-action@0.28.0` did not exist; updated action tags (trivy-action v0.36.0, sbom-action v0.24.4, gitleaks-action v3.0.0, dependency-review v5.0.1, azure/login v3.1.1) and re-ran: main run 51978614315 green across all 7 jobs (evidence `m5-ci-run.json`).
+- Not done: live Azure deployment, live Application Insights exporter wiring, deploy/live-eval workflow execution, local Trivy/CodeQL/SBOM runs (they ran in GitHub Actions).
 
 ### M6 - evaluation and red teaming
 - Accepted: 88-task golden dataset (54 dev / 34 held-out), offline deterministic runner with release gates, 21-probe offline red-team harness, reports and limitations.
