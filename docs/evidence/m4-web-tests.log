@@ -1,0 +1,37 @@
+
+> library-operations-agent-web@0.1.0 test:coverage
+> vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reportsDirectory=coverage
+
+
+ RUN  v5.1.2 C:/Users/Dong/Documents/Code/job_projects/IBM_Agentic_AI/library-operations-agent/apps/web
+      Coverage enabled with v8
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  00:33:05
+   Duration  5.69s (environment 43%, tests 38%, setup 13%, import 3%, transform 1%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    86.3 |    78.57 |   83.75 |   86.18 |                   
+ src               |   86.36 |    66.66 |   89.47 |   85.93 |                   
+  App.tsx          |   86.36 |       65 |   77.77 |   85.71 | 23-24,68          
+  format.ts        |   86.36 |     67.3 |     100 |   86.04 | 7,13,17,60,99,104 
+ src/api           |   80.76 |       75 |   53.33 |   80.76 |                   
+  client.ts        |   80.76 |       75 |   53.33 |   80.76 | ...63,144,169-193 
+ src/components    |   89.18 |     84.7 |    91.3 |   89.47 |                   
+  ...ovalQueue.tsx |   86.41 |    84.28 |   88.46 |   87.32 | ...1,65,72-73,110 
+  CaseConsole.tsx  |   91.37 |     84.7 |   93.33 |   90.56 | 53-54,76,90-91    
+  ...ionsPanel.tsx |     100 |    88.88 |     100 |     100 | 25                
+  ...tTimeline.tsx |     100 |    83.33 |     100 |     100 | 15                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 86.3% ( 252/292 )
+Branches     : 78.57% ( 231/294 )
+Functions    : 83.75% ( 67/80 )
+Lines        : 86.18% ( 237/275 )
+================================================================================

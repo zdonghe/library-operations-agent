@@ -1,0 +1,40 @@
+name: library-operations-agent
+metadata:
+  template: library-operations-agent@0.1.0
+infra:
+  provider: bicep
+  path: infra
+  module: main
+services:
+  web:
+    project: ./apps/web
+    language: ts
+    host: appcontainerapp
+    docker:
+      path: ./Dockerfile
+      context: .
+      remoteBuild: true
+  agent-api:
+    project: ./apps/agent-api
+    language: py
+    host: appcontainerapp
+    docker:
+      path: ./Dockerfile
+      context: ../..
+      remoteBuild: true
+  policy-mcp:
+    project: ./apps/policy-mcp
+    language: py
+    host: appcontainerapp
+    docker:
+      path: ./Dockerfile
+      context: ../..
+      remoteBuild: true
+  ops-service:
+    project: ./apps/ops-service
+    language: dotnet
+    host: appcontainerapp
+    docker:
+      path: ./Dockerfile
+      context: ../..
+      remoteBuild: true

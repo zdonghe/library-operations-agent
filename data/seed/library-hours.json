@@ -1,0 +1,1073 @@
+[
+  {
+    "date": "2026-09-01",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-02",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-03",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-04",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-05",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-06",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-07",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-08",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-09",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-10",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-11",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-12",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-13",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-14",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-15",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-16",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-17",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-18",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-19",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-20",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-21",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-22",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-23",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-24",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-25",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-26",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-27",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-28",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-29",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-09-30",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-01",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-02",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-03",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-04",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-05",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-06",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-07",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-08",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-09",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-10",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-11",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-12",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-13",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-14",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-15",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-16",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-17",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-18",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-19",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-20",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-21",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-22",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-23",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-24",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-25",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-26",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-27",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-28",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-29",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-30",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-10-31",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-01",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-02",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-03",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-04",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-05",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-06",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-07",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-08",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-09",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-10",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-11",
+    "isClosed": true,
+    "opensAt": null,
+    "closesAt": null,
+    "closureReason": "Reading week closure (synthetic)"
+  },
+  {
+    "date": "2026-11-12",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-13",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-14",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-15",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-16",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-17",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-18",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-19",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-20",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-21",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-22",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-23",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-24",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-25",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-26",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-27",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-28",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-29",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-11-30",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-01",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-02",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-03",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-04",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-05",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-06",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-07",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-08",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-09",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-10",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-11",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-12",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-13",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-14",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-15",
+    "isClosed": true,
+    "opensAt": null,
+    "closesAt": null,
+    "closureReason": "Winter storm closure (synthetic)"
+  },
+  {
+    "date": "2026-12-16",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-17",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-18",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-19",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-20",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-21",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-22",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-23",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-24",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-25",
+    "isClosed": true,
+    "opensAt": null,
+    "closesAt": null,
+    "closureReason": "Holiday closure (synthetic)"
+  },
+  {
+    "date": "2026-12-26",
+    "isClosed": true,
+    "opensAt": null,
+    "closesAt": null,
+    "closureReason": "Holiday closure (synthetic)"
+  },
+  {
+    "date": "2026-12-27",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-28",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-29",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-30",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2026-12-31",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "16:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-01",
+    "isClosed": true,
+    "opensAt": null,
+    "closesAt": null,
+    "closureReason": "Holiday closure (synthetic)"
+  },
+  {
+    "date": "2027-01-02",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-03",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-04",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-05",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-06",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-07",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-08",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-09",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-10",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-11",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-12",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-13",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-14",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-15",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-16",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-17",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-18",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-19",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-20",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-21",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-22",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-23",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-24",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-25",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-26",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-27",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-28",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-29",
+    "isClosed": false,
+    "opensAt": "08:00:00",
+    "closesAt": "23:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-30",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  },
+  {
+    "date": "2027-01-31",
+    "isClosed": false,
+    "opensAt": "10:00:00",
+    "closesAt": "18:00:00",
+    "closureReason": null
+  }
+]

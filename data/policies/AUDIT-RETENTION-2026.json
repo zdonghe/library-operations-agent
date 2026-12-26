@@ -1,0 +1,43 @@
+{
+  "documentId": "AUDIT-RETENTION-2026",
+  "title": "Records Retention and Audit Policy",
+  "effectiveDate": "2026-01-01",
+  "status": "current",
+  "authority": "official",
+  "sourceType": "policy",
+  "owner": "Library Administration",
+  "supersedes": null,
+  "supersededBy": null,
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "Audit scope",
+      "text": "The audit log records approval-gated library actions, including waiver draft creation, approval requests, supervisor decisions, expiry, waiver execution, and the resulting fine adjustment. Read-only searches and policy citations are recorded in evaluation traces but are not financial audit events."
+    },
+    {
+      "section": "1.2",
+      "title": "Append-only principle",
+      "text": "Audit events are append-only. Neither staff nor application code may update or delete an audit event. Database triggers reject UPDATE and DELETE statements against the audit table so that the guarantee does not depend on application discipline alone."
+    },
+    {
+      "section": "1.3",
+      "title": "Audit event fields",
+      "text": "Each audit event records an event identifier, aggregate type and identifier, event type, actor, correlation identifier, occurrence timestamp, and a small JSON payload containing identifiers, amounts, and statuses. Audit payloads must not contain contact data, free-text decision comments, or secrets."
+    },
+    {
+      "section": "1.4",
+      "title": "Retention period",
+      "text": "Waiver records, approval records, execution records, and their audit events are retained for seven years after the end of the fiscal year in which the waiver was created. Diagnostic logs and traces are retained for 30 days."
+    },
+    {
+      "section": "1.5",
+      "title": "Access to audit records",
+      "text": "Authorized supervisors, the Library Manager, internal audit, and the Privacy Office may review audit records for their duties. Staff may view the audit trail for a case they are handling. Members may request the audit history of their own waiver through the Privacy Office."
+    },
+    {
+      "section": "1.6",
+      "title": "Review cadence",
+      "text": "Access Services reviews a sample of approved and executed waivers each quarter to confirm that evidence was present, citations were current, and approval occurred before execution. Suspected irregularities are escalated to the Library Manager and recorded as a new audit event."
+    }
+  ]
+}

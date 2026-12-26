@@ -1,0 +1,122 @@
+# Local development stack. Copy .env.example to .env and fill in local values first.
+# All data is synthetic. Local SQL Server uses a local-only container password; Azure uses managed identity.
+name: library-operations-agent
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SQLSERVER_SA_PASSWORD:?Set SQLSERVER_SA_PASSWORD in .env (local only)}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - (/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null) || (/opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" -b -o /dev/null)
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 25s
+
+  ops-service:
+    build:
+      context: .
+      dockerfile: apps/ops-service/Dockerfile
+    environment:
+      ASPNETCORE_URLS: http://+:8092
+      ConnectionStrings__LibraryOps: "Server=sqlserver,1433;Database=LibraryOps;User Id=sa;Password=${SQLSERVER_SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
+      LibraryOps__SeedOnStartup: "true"
+      LibraryOps__MigrateOnStartup: "true"
+      LibraryOps__ApprovalTtlHours: "72"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8092:8092"
+
+  policy-mcp:
+    build:
+      context: .
+      dockerfile: apps/policy-mcp/Dockerfile
+    environment:
+      LIBRARY_OPS_MODE: offline
+      POLICY_CORPUS_DIR: /app/data/policies
+      POLICY_MCP_HOST: 0.0.0.0
+      POLICY_MCP_PORT: "8091"
+      POLICY_AS_OF_DATE: "2026-12-25"
+      LOG_LEVEL: INFO
+    ports:
+      - "127.0.0.1:8091:8091"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  agent-api:
+    build:
+      context: .
+      dockerfile: apps/agent-api/Dockerfile
+    environment:
+      LIBRARY_OPS_MODE: offline
+      AGENT_API_HOST: 0.0.0.0
+      AGENT_API_PORT: "8080"
+      POLICY_MCP_URL: http://policy-mcp:8091/mcp
+      OPS_API_URL: http://ops-service:8092
+      OPS_MCP_URL: http://ops-service:8092/mcp
+      POLICY_CORPUS_DIR: /app/data/policies
+      CHECKPOINT_DIR: /app/state/checkpoints
+      POLICY_AS_OF_DATE: "2026-12-25"
+      AGENT_AS_OF_DATE: "2026-12-25"
+      WEB_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      LOG_LEVEL: INFO
+    volumes:
+      - agent-checkpoints:/app/state
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      ops-service:
+        condition: service_started
+      policy-mcp:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/live', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5173:8080"
+    depends_on:
+      agent-api:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+volumes:
+  sqlserver-data:
+  agent-checkpoints:

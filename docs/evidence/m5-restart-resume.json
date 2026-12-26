@@ -1,0 +1,84 @@
+{
+  "generatedAtUtc": "2026-12-26T05:31:13.571178+00:00",
+  "mode": "local-docker-compose-offline",
+  "note": "Agent Framework scripted offline model; real .NET ops service, SQL Server, nginx, and BFF containers.",
+  "fineId": "F-1105",
+  "waiverId": "W-4C87381E50",
+  "approvalId": "A-7B200F9E6B",
+  "pausedAtApproval": true,
+  "fineBefore": {
+    "fineId": "F-1105",
+    "loanId": "L-2017",
+    "memberId": "M-1006",
+    "amount": 85.0,
+    "outstandingAmount": 85.0,
+    "currency": "CAD",
+    "assessedOn": "2026-11-05",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  "fineAtPause": {
+    "fineId": "F-1105",
+    "loanId": "L-2017",
+    "memberId": "M-1006",
+    "amount": 85.0,
+    "outstandingAmount": 85.0,
+    "currency": "CAD",
+    "assessedOn": "2026-11-05",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  "restartCommand": "docker compose restart agent-api",
+  "restartOutput": "Container library-operations-agent-agent-api-1 Restarting \n Container library-operations-agent-agent-api-1 Started",
+  "restartWaitSeconds": 2.34,
+  "approvalOutcome": {
+    "status": "completed",
+    "replayed": false,
+    "execution": {
+      "execution_id": "E-D6396C7A90",
+      "waiver_id": "W-4C87381E50",
+      "approval_id": "A-7B200F9E6B",
+      "waiver_status": "Executed",
+      "amount_waived": 85.0,
+      "remaining_outstanding": 0.0,
+      "fine_status": "Waived",
+      "replayed": false,
+      "executed_by": "agent-worker",
+      "executed_at": "2026-12-26T05:31:12.8826774+00:00"
+    },
+    "events": [
+      "approval.received",
+      "tool.called",
+      "execution.completed",
+      "run.completed"
+    ]
+  },
+  "duplicateApproval": {
+    "status": "completed",
+    "replayed": true,
+    "sameExecutionId": true,
+    "events": []
+  },
+  "fineAfter": {
+    "fineId": "F-1105",
+    "loanId": "L-2017",
+    "memberId": "M-1006",
+    "amount": 85.0,
+    "outstandingAmount": 0.0,
+    "currency": "CAD",
+    "assessedOn": "2026-11-05",
+    "status": "Waived",
+    "reasonCode": "OVERDUE"
+  },
+  "auditEventTypes": [
+    "waiver.created",
+    "approval.requested",
+    "approval.approved",
+    "waiver.approved",
+    "waiver.executed",
+    "fine.waived",
+    "execution.recorded"
+  ],
+  "waiverExecutedAuditEvents": 1,
+  "passed": true
+}

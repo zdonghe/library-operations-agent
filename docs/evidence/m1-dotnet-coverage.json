@@ -1,0 +1,26 @@
+[
+  {
+    "file": "docs/evidence/tmp/dotnet-coverage\\07a5eeb0-48f0-498e-aea1-07fc0f3aefb0\\coverage.cobertura.xml",
+    "lineRate": 0.41259999999999997,
+    "branchRate": 0.44,
+    "linesCovered": 678,
+    "linesValid": 1643,
+    "assemblies": [
+      "LibraryOps.Application",
+      "LibraryOps.Domain"
+    ]
+  },
+  {
+    "file": "docs/evidence/tmp/dotnet-coverage\\fb8086c4-b216-4119-bcb5-f4f26833ffa3\\coverage.cobertura.xml",
+    "lineRate": 0.6906,
+    "branchRate": 0.3552,
+    "linesCovered": 3056,
+    "linesValid": 4425,
+    "assemblies": [
+      "LibraryOps.Api",
+      "LibraryOps.Application",
+      "LibraryOps.Domain",
+      "LibraryOps.Infrastructure"
+    ]
+  }
+]

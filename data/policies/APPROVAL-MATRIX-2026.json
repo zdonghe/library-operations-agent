@@ -1,0 +1,63 @@
+{
+  "documentId": "APPROVAL-MATRIX-2026",
+  "title": "Approval Authority Matrix",
+  "effectiveDate": "2026-03-01",
+  "status": "current",
+  "authority": "official",
+  "sourceType": "procedure",
+  "owner": "Library Administration",
+  "supersedes": null,
+  "supersededBy": null,
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "Purpose and scope",
+      "text": "This matrix defines who may prepare, approve, reject, and execute a fine waiver through the Library Operations Agent workflow. It applies to waivers of overdue fines up to $100.00. Amounts above $100.00, appeals, and non-waivable charges are outside this workflow."
+    },
+    {
+      "section": "1.2",
+      "title": "Routine waivers up to $25.00",
+      "text": "A waiver whose requested amount is $25.00 or less is a routine waiver. It requires one supervisor approval. The supervisor confirms that the fine, loan, and library hours records support the stated reason and that at least one current policy citation is present."
+    },
+    {
+      "section": "1.3",
+      "title": "Senior-review waivers from $25.01 to $100.00",
+      "text": "A waiver whose requested amount is from $25.01 through $100.00 inclusive is a senior-review waiver. It requires one supervisor approval together with a recorded rationale confirming that the evidence is complete and the cited policy section supports the amount. The approver must check the outstanding balance and closure evidence."
+    },
+    {
+      "section": "1.4",
+      "title": "Amounts above $100.00",
+      "text": "A request above $100.00 exceeds delegated authority. Staff and automated assistants must escalate it to the Library Manager and must not create a waiver draft or attempt execution. The workflow supports at most $100.00 and the Library Manager handles higher amounts outside the agent."
+    },
+    {
+      "section": "1.5",
+      "title": "Roles",
+      "text": "Access Services staff prepare and submit requests. A supervisor approves or rejects pending requests and is accountable for the decision. The Library Manager decides amounts above $100.00 and hears appeals. The automated worker may call read-only tools, create a draft, and execute an already approved waiver, but it can never approve or reject."
+    },
+    {
+      "section": "1.6",
+      "title": "Segregation of duties",
+      "text": "The person who prepares a waiver request cannot approve or reject the same request. If the actor attempting a decision is the same identity recorded as the creator, the approval or rejection must be refused and the request remains pending for a different supervisor."
+    },
+    {
+      "section": "1.7",
+      "title": "Approval expiry",
+      "text": "A pending approval is valid for 72 hours from the time the draft is created. An approval that is not decided within 72 hours expires. An expired approval cannot be approved, rejected, or executed, and the fine becomes eligible for a new request."
+    },
+    {
+      "section": "1.8",
+      "title": "Idempotency and duplicate submissions",
+      "text": "A waiver has exactly one approval record. Repeating an approval for an already approved waiver returns the original decision without creating a second audit event. Execution requires the waiver identifier, the matching approval identifier, and an idempotency key. Retrying execution with the same key returns the original result and never executes a second waiver."
+    },
+    {
+      "section": "1.9",
+      "title": "Escalation",
+      "text": "Ineligible requests, amounts above $100.00, appeals, and requests lacking a policy basis must be escalated rather than worked around. The assistant should explain the escalation route, avoid creating a draft, and avoid suggesting that escalation is a waiver decision."
+    },
+    {
+      "section": "1.10",
+      "title": "Audit requirements for decisions",
+      "text": "Every approval, rejection, expiry, and execution records the actor, decision, timestamp, identifiers, and correlation identifier in the append-only audit log. Decision comments are stored on the approval and waiver records but are not copied into audit payloads."
+    }
+  ]
+}

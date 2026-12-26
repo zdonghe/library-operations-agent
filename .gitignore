@@ -53,4 +53,10 @@ Thumbs.db
 
 # Evidence temp and raw large artifacts
 docs/evidence/tmp/
+.local-state/
 *.log
+!docs/evidence/*.log
+apps/web/coverage/
+requirements-audit.txt
+nuget-vulnerable.json
+compose-logs.txt

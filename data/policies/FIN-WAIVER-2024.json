@@ -1,0 +1,43 @@
+{
+  "documentId": "FIN-WAIVER-2024",
+  "title": "Fine Waiver and Appeals Policy (Superseded 2024)",
+  "effectiveDate": "2024-01-01",
+  "status": "superseded",
+  "authority": "official",
+  "sourceType": "policy",
+  "owner": "Access Services",
+  "supersedes": null,
+  "supersededBy": "FIN-WAIVER-2026",
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "Purpose (superseded)",
+      "text": "This 2024 policy described how staff could reduce overdue fines. It was replaced by FIN-WAIVER-2026 effective 2026-01-15 and must not be cited as current policy. It is retained only for historical audits of older decisions."
+    },
+    {
+      "section": "2.1",
+      "title": "Closed-day fines (superseded)",
+      "text": "Under the superseded 2024 rule, overdue fines were still assessed on closure days and a member had to file a paper appeal within 10 days. The current policy instead treats closure-day assessments as fines to waive under section 4.2 of FIN-WAIVER-2026."
+    },
+    {
+      "section": "3.1",
+      "title": "Delegation limits (superseded)",
+      "text": "Under the 2024 policy staff could waive up to $10.00, a supervisor up to $50.00, and anything above $50.00 went to the Library Manager. These limits were replaced by the current delegation thresholds in FIN-WAIVER-2026 and the Approval Authority Matrix."
+    },
+    {
+      "section": "4.1",
+      "title": "Appeals deadline (superseded)",
+      "text": "Members had 10 days from the fine date to appeal a waived or denied request under the 2024 rules. The current appeal window is 30 days from the rejection decision, and the escalation route is described in FIN-WAIVER-2026 section 6.1."
+    },
+    {
+      "section": "5.1",
+      "title": "Paper forms (superseded)",
+      "text": "Requests were submitted on paper fine appeal forms signed at the service desk. The 2026 policy allows staff and approved automated assistants to prepare structured requests with citations and evidence, subject to supervisor approval."
+    },
+    {
+      "section": "6.1",
+      "title": "Records (superseded)",
+      "text": "Paper waiver forms were kept in the Access Services filing cabinet for three years. The 2026 policy requires append-only digital audit events retained for seven years under AUDIT-RETENTION-2026."
+    }
+  ]
+}

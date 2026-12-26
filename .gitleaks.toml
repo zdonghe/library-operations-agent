@@ -1,0 +1,18 @@
+# Gitleaks configuration.
+# Extends the default rules and excludes local dependency trees (not committed) and the
+# generated evidence directory, which contains synthetic adversarial fixture text and
+# test-run output that is not secret material. .env files remain ignored by git and are
+# not part of these exclusions.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exclude local virtualenvs, dependencies, and generated synthetic evidence from secret scanning"
+paths = [
+  '''\.venv/''',
+  '''node_modules/''',
+  '''docs/evidence/''',
+  '''\.local-state/''',
+  '''apps/web/package-lock\.json''',
+]

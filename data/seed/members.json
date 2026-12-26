@@ -1,0 +1,74 @@
+[
+  {
+    "membershipStatus": "Active",
+    "id": "M-1001",
+    "standing": "Good",
+    "displayName": "A. Morgan (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1002",
+    "standing": "Good",
+    "displayName": "B. Rivera (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1003",
+    "standing": "Good",
+    "displayName": "C. Okafor (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1004",
+    "standing": "Good",
+    "displayName": "D. Singh (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1005",
+    "standing": "Good",
+    "displayName": "E. Laurent (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1006",
+    "standing": "Good",
+    "displayName": "F. Haddad (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1007",
+    "standing": "Good",
+    "displayName": "G. Park (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1008",
+    "standing": "Good",
+    "displayName": "H. Nguyen (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1009",
+    "standing": "Good",
+    "displayName": "I. Kowalski (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1010",
+    "standing": "Good",
+    "displayName": "J. Mensah (synthetic)"
+  },
+  {
+    "membershipStatus": "Active",
+    "id": "M-1011",
+    "standing": "Restricted",
+    "displayName": "K. Andersen (synthetic)"
+  },
+  {
+    "membershipStatus": "Expired",
+    "id": "M-1012",
+    "standing": "Restricted",
+    "displayName": "L. Tremblay (synthetic)"
+  }
+]

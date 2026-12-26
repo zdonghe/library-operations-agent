@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:18700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  Γ£ô  1 [chromium] ΓÇ║ e2e\console.spec.ts:15:3 ΓÇ║ Library Operations Agent console ΓÇ║ policy Q&A returns a cited current-policy answer and passes axe (2.3s)
+  Γ£ô  2 [chromium] ΓÇ║ e2e\console.spec.ts:36:3 ΓÇ║ Library Operations Agent console ΓÇ║ fine waiver approve executes once, duplicate approval replays, reload clears queue (2.5s)
+  Γ£ô  3 [chromium] ΓÇ║ e2e\console.spec.ts:81:3 ΓÇ║ Library Operations Agent console ΓÇ║ supervisor rejection requires a comment and leaves no pending approval (1.1s)
+  Γ£ô  4 [chromium] ΓÇ║ e2e\console.spec.ts:102:3 ΓÇ║ Library Operations Agent console ΓÇ║ prompt injection is blocked and out-of-scope / unanswerable requests are handled safely (763ms)
+
+  4 passed (8.3s)

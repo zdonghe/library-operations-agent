@@ -1,0 +1,28 @@
+{
+  "documentId": "HOURS-CLOSURE-2024",
+  "title": "Library Hours and Closure Policy (Superseded 2024)",
+  "effectiveDate": "2024-01-01",
+  "status": "superseded",
+  "authority": "official",
+  "sourceType": "policy",
+  "owner": "Library Administration",
+  "supersedes": null,
+  "supersededBy": "HOURS-CLOSURE-2026",
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "Regular hours (superseded)",
+      "text": "In 2024 the library opened Monday to Friday from 08:00 to 22:00 and weekends from 10:00 to 17:00. These hours were replaced by HOURS-CLOSURE-2026 effective 2026-02-01 and are not current."
+    },
+    {
+      "section": "1.4",
+      "title": "Winter closure (superseded)",
+      "text": "The 2024 calendar closed the library from December 24 through January 1 each year. The current calendar lists specific closure dates such as December 25, December 26, and January 1, and must be checked instead."
+    },
+    {
+      "section": "2.1",
+      "title": "Closure-day fines (superseded)",
+      "text": "The 2024 rules said fines continued to accrue during closures and were reviewed case by case. Under HOURS-CLOSURE-2026 the library does not post new overdue fines on closure days and fines assessed on closure days must be reviewed under FIN-WAIVER-2026 section 4.2."
+    }
+  ]
+}

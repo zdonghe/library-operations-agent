@@ -1,0 +1,50 @@
+[project]
+name = "library-agent-api"
+version = "0.1.0"
+description = "FastAPI BFF and Microsoft Agent Framework orchestrator for Library Operations Agent"
+requires-python = ">=3.13"
+dependencies = [
+    "library-ops-common",
+    "agent-framework-core>=1.29.0",
+    "agent-framework-foundry>=2.1.0",
+    "azure-ai-contentsafety>=1.0.0",
+    "azure-identity>=1.27.1",
+    "azure-storage-blob>=12.24.0",
+    "fastapi>=0.168.5",
+    "httpx>=0.29.0",
+    "mcp>=2.4.1",
+    "pydantic>=2.14.4",
+    "sse-starlette>=4.0.2",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv.sources]
+library-ops-common = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_api"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "openapi-spec-validator>=0.9.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+mypy_path = "src"
+packages = ["agent_api"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

@@ -1,0 +1,108 @@
+{
+  "documentId": "FIN-WAIVER-2026",
+  "title": "Fine Waiver and Appeals Policy",
+  "effectiveDate": "2026-01-15",
+  "status": "current",
+  "authority": "official",
+  "sourceType": "policy",
+  "owner": "Access Services",
+  "supersedes": "FIN-WAIVER-2024",
+  "supersededBy": null,
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "Purpose",
+      "text": "This policy establishes when the library may waive or reduce an outstanding overdue fine on circulating materials, what evidence must be recorded, and how decisions and executions are documented. It supports consistent, auditable decisions for staff, supervisors, and automated assistants acting on behalf of Access Services."
+    },
+    {
+      "section": "1.2",
+      "title": "Scope",
+      "text": "This policy applies to overdue fines assessed on circulating library materials, including items that were recalled or returned late. It does not apply to lost-item replacement fees, damage charges, or equipment replacement and late fees. Those charges are governed by the Circulation and Loan Rules and are not waivable as overdue fines."
+    },
+    {
+      "section": "1.3",
+      "title": "Definitions",
+      "text": "A closure day is a date recorded as closed in the official library hours calendar with a closure reason. A service-disruption day is a date recorded in the hours calendar as affected by an extended service disruption. The assessment date is the date printed on the fine record when the charge was posted. The outstanding balance is the unpaid portion of the fine. A waiver is a reduction or elimination of that outstanding balance."
+    },
+    {
+      "section": "2.1",
+      "title": "Who may request a waiver review",
+      "text": "A library member may ask for a fine waiver review, or Access Services staff may open a review on a member's behalf when the member contacts the service desk. Automated assistants may prepare a waiver draft only after gathering evidence from approved read-only tools for the specific fine and member concerned. A waiver draft must name the fine, the loan, the member, the proposed amount, and the policy basis."
+    },
+    {
+      "section": "2.2",
+      "title": "Time limits for requests",
+      "text": "A waiver request should be submitted within 60 days of the fine assessment date. Requests made after 60 days require supervisor discretion and a note explaining the delay. An appeal of a rejected waiver request must be raised within 30 days of the rejection decision."
+    },
+    {
+      "section": "2.3",
+      "title": "Evidence required for every request",
+      "text": "Every waiver request must include the fine record, the related loan record, the assessment date, the official library hours for the assessment date, a reason code, and at least one citation to a current policy section. If any of these elements is missing, the request is incomplete and must not be approved until the evidence is supplied."
+    },
+    {
+      "section": "3.1",
+      "title": "Eligible reasons for a waiver",
+      "text": "A fine may be waived when the assessment date falls on a closure day or service-disruption day, when the fine was assessed in error, when the member documents a qualifying accessibility or financial hardship, when the same charge was posted twice, or when a return was recorded after the due date because of an Access Services processing error."
+    },
+    {
+      "section": "3.2",
+      "title": "Ineligible reasons and charges",
+      "text": "Lost-item replacement fees, damage charges, equipment replacement fees, and equipment late fees are not waivable under this policy. Fines that are already paid, already waived, or voided cannot be waived again. Membership standing restrictions are handled through the Circulation and Loan Rules and are not by themselves a reason to waive an overdue fine."
+    },
+    {
+      "section": "4.1",
+      "title": "Standard overdue fines",
+      "text": "Standard overdue fines are calculated under the Circulation and Loan Rules. The posted fine record is the authoritative statement of the amount and the assessment date. Staff and assistants must not recalculate a fine to decide a waiver; they compare the posted record with the loan record and the closure calendar."
+    },
+    {
+      "section": "4.2",
+      "title": "Closed-day and service-disruption fines",
+      "text": "When a fine's assessment date falls on an official closure day or a documented service-disruption day, and the fine is an overdue fine rather than a replacement or damage charge, the full outstanding fine must be waived. The request must cite this section and the closure record for that date, use reason code LIBRARY_CLOSED, and include the closure reason and hours record as evidence. Amounts above the delegated limit follow the Approval Authority Matrix."
+    },
+    {
+      "section": "4.3",
+      "title": "Fine assessment errors",
+      "text": "A fine must be waived in full when the loan record shows the item was returned on or before its due date, when the due date was recorded incorrectly, or when the same overdue charge was assessed twice. Use reason code FINE_ERROR and attach the loan and fine records as evidence. If the fine was assessed on a closure day, section 4.2 also applies."
+    },
+    {
+      "section": "4.4",
+      "title": "Hardship considerations",
+      "text": "Access Services may reduce or waive a fine when a member provides a short written statement describing an accessibility barrier or financial hardship that contributed to the late return. A hardship waiver may cover up to the full outstanding balance, requires supervisor approval, uses reason code HARDSHIP, and must record only the minimum facts needed, never medical details."
+    },
+    {
+      "section": "5.1",
+      "title": "Partial waivers",
+      "text": "A partial waiver reduces the outstanding balance by less than the full amount. It is appropriate when only part of the balance qualifies under this policy or when a hardship statement supports a reduced amount. A partial waiver must never exceed the outstanding balance. After a partial waiver executes, the fine remains open as partially paid for the remaining balance."
+    },
+    {
+      "section": "5.2",
+      "title": "Duplicate requests and retries",
+      "text": "Only one active waiver request, meaning pending approval or approved, may exist for a fine at a time. A rejected or expired request does not block a later request, and a request that cites new evidence may be submitted after reconsideration. Execution retries must reuse the original idempotency key and return the recorded result rather than executing a second waiver."
+    },
+    {
+      "section": "5.3",
+      "title": "Delegated approval thresholds",
+      "text": "Supervisor approval is required for every waiver. Amounts up to and including $25.00 are routine waivers. Amounts from $25.01 through $100.00 are senior-review waivers and require the supervisor to record a rationale confirming the evidence is complete. Amounts above $100.00 exceed delegated authority and must be escalated to the Library Manager; staff and assistants must not create a waiver draft for them."
+    },
+    {
+      "section": "6.1",
+      "title": "Appeals",
+      "text": "A member may appeal a rejected waiver request within 30 days by contacting Access Services. Appeals are reviewed by the Library Manager or delegate. An appeal is not a new waiver draft and must not be executed through the standard workflow; staff must escalate it and explain the appeal route to the member."
+    },
+    {
+      "section": "6.2",
+      "title": "Reconsideration with new evidence",
+      "text": "If new evidence becomes available after a rejection, such as a corrected return record or an official closure notice posted late, Access Services may submit a new waiver request that cites the new evidence. The earlier rejection remains in the audit history and does not prevent a new decision."
+    },
+    {
+      "section": "7.1",
+      "title": "Record keeping",
+      "text": "Every waiver draft, approval, rejection, expiry, execution, and resulting fine adjustment is recorded in the append-only audit log described in the Records Retention and Audit Policy. The audit payload records identifiers, amounts, statuses, actors, and timestamps, and never includes unnecessary personal information."
+    },
+    {
+      "section": "7.2",
+      "title": "Corrections after execution",
+      "text": "An executed waiver is final for the workflow. If a decision was based on fraud or a serious evidence error, the Library Manager arranges a compensating adjustment and records a new audit event. Existing audit events are never edited or deleted."
+    }
+  ]
+}

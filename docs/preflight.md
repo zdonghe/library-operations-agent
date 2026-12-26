@@ -85,5 +85,11 @@ Then record the results here and in a new `docs/evidence/m0-azure-preflight.json
 | Local tools verified and recorded | Done (this file + evidence JSON) |
 | Azure subscription and quotas confirmed | **Blocked**: no Azure login on workstation |
 | Budget and region chosen with rationale | Pending Azure login; candidate region `canadacentral` |
-| Public repo exists with README, license, project board, pre-flight evidence | Done: https://github.com/zdonghe/library-operations-agent |
-| No secrets committed | Verified by Gitleaks in CI; `.env` is ignored |
+| Public repo exists with README, license, project board, pre-flight evidence | Done: https://github.com/zdonghe/library-operations-agent (milestones, labels, and tracking issues created; GitHub Project board not created because the installed `gh` token lacks the `project` scope - `gh project create` returned missing scope error) |
+| No secrets committed | Verified by local Gitleaks scan (`docs/evidence/m5-gitleaks.log`); `.env` is ignored |
+
+## 6. Later workstation setup observed during the build
+
+- Downloaded Playwright Chromium for the E2E runs; `npx playwright install chromium` exited 0.
+- Installed Gitleaks 8.30.1 user-locally for a real secret scan; local scan clean after excluding `.venv`, `node_modules`, and generated synthetic evidence via `.gitleaks.toml`.
+- Azure authentication remained blocked throughout; `azd`/`az` live commands were not run.

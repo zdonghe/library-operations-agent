@@ -1,0 +1,68 @@
+{
+  "documentId": "LOAN-RULES-2026",
+  "title": "Circulation and Loan Rules",
+  "effectiveDate": "2026-01-15",
+  "status": "current",
+  "authority": "official",
+  "sourceType": "policy",
+  "owner": "Access Services",
+  "supersedes": null,
+  "supersededBy": null,
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "Loan periods",
+      "text": "Standard loan periods are 14 days for students, 21 days for staff, and 28 days for faculty. Reserve items and equipment have shorter periods shown at checkout. A recalled item must be returned by the recall due date even if the original period has not ended."
+    },
+    {
+      "section": "1.2",
+      "title": "Renewals",
+      "text": "A member may renew a standard loan up to two times if no hold has been placed. Each renewal extends the due date by the original loan period. Renewal after the due date does not cancel an overdue fine already assessed."
+    },
+    {
+      "section": "1.3",
+      "title": "Holds and recalls",
+      "text": "A hold prevents renewal. A recalled item is due seven days after the recall notice is sent. Overdue fines for recalled items follow the fee schedule for recalled loans. Failure to respond to a recall may suspend borrowing privileges."
+    },
+    {
+      "section": "1.4",
+      "title": "Overdue fines",
+      "text": "Overdue fines depend on the item type and loan condition under the Access Services fee schedule, for example standard loans, recalled items, and reserve items. The posted fine record states the authoritative amount and assessment date. Fines stop growing when the item is returned or the fine is waived or paid."
+    },
+    {
+      "section": "1.5",
+      "title": "Borrowing blocks and restricted standing",
+      "text": "A member with $25.00 or more in outstanding fines loses borrowing privileges until the balance is cleared by payment or by an approved waiver execution. Restricted standing requires supervisor review before any new borrowing. A waived fine reduces the outstanding balance immediately once the waiver executes."
+    },
+    {
+      "section": "1.6",
+      "title": "Lost items",
+      "text": "When an item is reported lost, Access Services charges a replacement fee equal to the item's replacement cost plus a processing fee. Lost-item replacement fees are not overdue fines, are not waivable under the Fine Waiver and Appeals Policy, and follow the separate lost-item procedure."
+    },
+    {
+      "section": "1.7",
+      "title": "Damaged items",
+      "text": "Repair or replacement charges may be assessed when an item is returned damaged. Damage charges are not overdue fines and cannot be waived under the closed-day or fine-error rules. Members may request a damage assessment review with the Access Services supervisor."
+    },
+    {
+      "section": "1.8",
+      "title": "Equipment loans",
+      "text": "Equipment such as laptops, cables, and calculators may be borrowed for short periods. Equipment replacement fees and equipment late fees are not overdue fines and are not waivable under the Fine Waiver and Appeals Policy. Equipment charges are handled by the equipment desk."
+    },
+    {
+      "section": "1.9",
+      "title": "Membership types",
+      "text": "Borrowing privileges are available to active students, staff, faculty, and approved community members. Expired or suspended memberships cannot borrow. Member records used by staff and assistants contain only the member identifier, a synthetic display label, membership status, and standing."
+    },
+    {
+      "section": "2.1",
+      "title": "Member responsibilities",
+      "text": "Members are responsible for returning items by the due date, responding to recall notices, and reporting lost or damaged items promptly. Members should review their loan and fine records and contact Access Services if a fine appears incorrect."
+    },
+    {
+      "section": "2.2",
+      "title": "Returns and after-hours drop box",
+      "text": "Items returned to the after-hours drop box are recorded when Access Services processes them on the next open day. An item returned after closing on a closure day is recorded on the next open day. If the return date is recorded on a closure day or an item returned on time was later marked overdue, staff may request a fine-error waiver."
+    }
+  ]
+}

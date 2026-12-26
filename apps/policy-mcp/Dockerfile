@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1.7
+# Build context is the repository root (uv workspace + synthetic policy corpus).
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS build
+WORKDIR /src
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never
+
+COPY pyproject.toml uv.lock ./
+COPY libs/library-ops-common/pyproject.toml ./libs/library-ops-common/
+COPY apps/policy-mcp/pyproject.toml ./apps/policy-mcp/
+COPY apps/agent-api/pyproject.toml ./apps/agent-api/
+COPY libs/library-ops-common/src ./libs/library-ops-common/src
+COPY apps/policy-mcp/src ./apps/policy-mcp/src
+COPY apps/agent-api/src ./apps/agent-api/src
+RUN uv sync --frozen --no-dev --no-editable --package library-policy-mcp
+
+FROM python:3.13-slim AS final
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/app/.venv/bin:$PATH" \
+    POLICY_CORPUS_DIR=/app/data/policies \
+    POLICY_MCP_HOST=0.0.0.0 \
+    POLICY_MCP_PORT=8091 \
+    LIBRARY_OPS_MODE=offline
+RUN useradd --create-home --uid 10001 appuser
+COPY --from=build /src/.venv /app/.venv
+COPY data/policies /app/data/policies
+USER appuser
+EXPOSE 8091
+CMD ["python", "-m", "policy_mcp"]

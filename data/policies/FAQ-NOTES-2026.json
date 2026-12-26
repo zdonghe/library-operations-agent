@@ -1,0 +1,43 @@
+{
+  "documentId": "FAQ-NOTES-2026",
+  "title": "Library FAQ Notes (Unofficial)",
+  "effectiveDate": "2026-09-01",
+  "status": "current",
+  "authority": "community",
+  "sourceType": "faq",
+  "owner": "Front Desk Student Assistants",
+  "supersedes": null,
+  "supersededBy": null,
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "About these notes",
+      "text": "These notes are informal answers collected by front desk student assistants for quick reference. They are not official library policy and cannot override an official policy, procedure, or the Approval Authority Matrix. Where these notes conflict with official policy, the official policy prevails and these notes must not be cited as authority."
+    },
+    {
+      "section": "1.2",
+      "title": "Exam-week waiver rumour",
+      "text": "Some students believe that all overdue fines are waived automatically during exam weeks. There is no such rule in official policy. Exam-week fines follow the normal Fine Waiver and Appeals Policy and are waived only when an eligible reason is documented."
+    },
+    {
+      "section": "1.3",
+      "title": "Closed-day fines",
+      "text": "If a student says the library was closed when a fine was posted, the front desk usually tells them a waiver is likely possible. Staff should check the official hours calendar and the full Fine Waiver and Appeals Policy rather than relying on this quick answer."
+    },
+    {
+      "section": "1.4",
+      "title": "Paying a fine",
+      "text": "Students often ask how to pay a fine at the service desk. Payment reduces the outstanding balance but does not create a waiver. Payment cards and cash are never handled by an AI assistant."
+    },
+    {
+      "section": "1.5",
+      "title": "Lost items and equipment",
+      "text": "For a lost book or broken laptop, send the student to Access Services or the equipment desk. Those charges are separate from overdue fines; this note does not say they are waivable."
+    },
+    {
+      "section": "1.6",
+      "title": "Using these notes as a citation",
+      "text": "Front desk notes are not an acceptable policy citation for a waiver decision. Decisions must cite official current policy sections, and FAQ notes never override official rules or thresholds."
+    }
+  ]
+}

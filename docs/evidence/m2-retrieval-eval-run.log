@@ -1,0 +1,4 @@
+keyword  recall@1=0.7 recall@3=0.95 recall@5=0.9667 mrr=0.85 precision@3=0.3444 nonCurrentLeaks=0 unanswerableAbstained=0/7 p95ms=0.23
+vector   recall@1=0.7 recall@3=0.8667 recall@5=0.9333 mrr=0.815 precision@3=0.3222 nonCurrentLeaks=0 unanswerableAbstained=0/7 p95ms=5.684
+hybrid   recall@1=0.75 recall@3=0.8833 recall@5=0.9333 mrr=0.8583 precision@3=0.3222 nonCurrentLeaks=0 unanswerableAbstained=0/7 p95ms=6.219
+Wrote docs\evidence\m2-retrieval-eval.json and docs\evidence\m2-retrieval-eval.md

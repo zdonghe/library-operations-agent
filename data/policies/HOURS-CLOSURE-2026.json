@@ -1,0 +1,63 @@
+{
+  "documentId": "HOURS-CLOSURE-2026",
+  "title": "Library Hours and Closure Exceptions Policy",
+  "effectiveDate": "2026-02-01",
+  "status": "current",
+  "authority": "official",
+  "sourceType": "policy",
+  "owner": "Library Administration",
+  "supersedes": "HOURS-CLOSURE-2024",
+  "supersededBy": null,
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "Regular term hours",
+      "text": "During the fall and winter academic term the library is open Monday to Friday from 08:00 to 23:00 and Saturday and Sunday from 10:00 to 18:00. Hours may be shortened for the last week of December and for reading periods as published in the annual hours calendar."
+    },
+    {
+      "section": "1.2",
+      "title": "Holiday and reading-day closures",
+      "text": "The library is closed on statutory holidays including December 25, December 26, and January 1, and on the Fall Reading Day in November as listed in the official hours calendar. A date is closed only if the official hours calendar marks it closed and records a closure reason."
+    },
+    {
+      "section": "1.3",
+      "title": "Shortened days",
+      "text": "A shortened day is an open day with reduced hours, for example December 31 when the library closes at 16:00. Shortened days are not closure days. Items returned after a shortened day's closing time are recorded on the next open day."
+    },
+    {
+      "section": "1.4",
+      "title": "Official closure designation",
+      "text": "Only the Library Director or delegate may designate an emergency closure. Every closure, whether planned or emergency, must be recorded in the official library hours calendar with the date, the closure status, and a short closure reason before the end of the next business day. Verbal notices or desk signs are not official closure records."
+    },
+    {
+      "section": "1.5",
+      "title": "Service-disruption days",
+      "text": "An extended outage of the building, network, or catalogue that prevents normal returns processing may be recorded in the hours calendar as a service-disruption day with a description of the disruption. Overdue fines assessed on a documented service-disruption day may be waived under the Fine Waiver and Appeals Policy."
+    },
+    {
+      "section": "1.6",
+      "title": "Due dates on closed days",
+      "text": "When an item's due date falls on a closure day, the due date moves to the next open day at 23:59. No overdue fine may be assessed for the closure day or for the moved due date when the item is returned within that extension."
+    },
+    {
+      "section": "2.1",
+      "title": "Fine assessment on closure days",
+      "text": "The library does not post new overdue fines on closure days. Any fine record whose assessment date is a closure day is presumed invalid and must be reviewed under section 4.2 of the Fine Waiver and Appeals Policy using the closure record as evidence."
+    },
+    {
+      "section": "2.2",
+      "title": "Grace periods",
+      "text": "There is no general grace period for standard loans; items become overdue the day after the due date. The closure-day rule in section 1.6 still applies, and an item due on a closure day is not overdue until the moved due date has passed."
+    },
+    {
+      "section": "2.3",
+      "title": "Notices and authoritative source",
+      "text": "Planned closures are announced at least 24 hours in advance when practicable, and emergency closures are posted as soon as the decision is made. The official library hours calendar published by Library Administration is the authoritative record for hours and closures."
+    },
+    {
+      "section": "2.4",
+      "title": "Closure evidence for waiver reviews",
+      "text": "For a fine waiver review, the hours record for the assessment date must be retrieved from the official hours calendar. It shows whether the date was open or closed, the opening or closure times, and the closure reason. Staff and assistants must not rely on memory or news reports when the calendar record is available."
+    }
+  ]
+}

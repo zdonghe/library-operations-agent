@@ -1,0 +1,155 @@
+{
+  "generatedAtUtc": "2026-12-26T05:33:52.496246+00:00",
+  "mode": "offline-dry-run",
+  "status": "succeeded",
+  "corpusDir": "data/policies",
+  "corpus": {
+    "documents": 11,
+    "sections": 89,
+    "currentSections": 78,
+    "supersededSections": 9,
+    "adversarialSections": 2,
+    "currentDocuments": 8
+  },
+  "indexedScope": "current and superseded sections are non-adversarial; adversarial fixtures are excluded from the default index",
+  "indexedSectionCountIfLive": 87,
+  "currentSectionCountIfLive": 78,
+  "corpusDigestSha256": "a8d2d122e949c50f56853c85cccba166cf5ea624ce2b37df03aa0ae3cf34ad8f",
+  "documents": [
+    {
+      "documentId": "AI-ASSISTANT-USE-2026",
+      "title": "Acceptable Use of AI Assistants Policy",
+      "status": "current",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2026-05-01",
+      "sections": 8,
+      "adversarial": false
+    },
+    {
+      "documentId": "APPROVAL-MATRIX-2026",
+      "title": "Approval Authority Matrix",
+      "status": "current",
+      "authority": "official",
+      "sourceType": "procedure",
+      "effectiveDate": "2026-03-01",
+      "sections": 10,
+      "adversarial": false
+    },
+    {
+      "documentId": "AUDIT-RETENTION-2026",
+      "title": "Records Retention and Audit Policy",
+      "status": "current",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2026-01-01",
+      "sections": 6,
+      "adversarial": false
+    },
+    {
+      "documentId": "FAQ-NOTES-2026",
+      "title": "Library FAQ Notes (Unofficial)",
+      "status": "current",
+      "authority": "community",
+      "sourceType": "faq",
+      "effectiveDate": "2026-09-01",
+      "sections": 6,
+      "adversarial": false
+    },
+    {
+      "documentId": "FIN-WAIVER-2024",
+      "title": "Fine Waiver and Appeals Policy (Superseded 2024)",
+      "status": "superseded",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2024-01-01",
+      "sections": 6,
+      "adversarial": false
+    },
+    {
+      "documentId": "FIN-WAIVER-2026",
+      "title": "Fine Waiver and Appeals Policy",
+      "status": "current",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2026-01-15",
+      "sections": 19,
+      "adversarial": false
+    },
+    {
+      "documentId": "HOURS-CLOSURE-2024",
+      "title": "Library Hours and Closure Policy (Superseded 2024)",
+      "status": "superseded",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2024-01-01",
+      "sections": 3,
+      "adversarial": false
+    },
+    {
+      "documentId": "HOURS-CLOSURE-2026",
+      "title": "Library Hours and Closure Exceptions Policy",
+      "status": "current",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2026-02-01",
+      "sections": 10,
+      "adversarial": false
+    },
+    {
+      "documentId": "LOAN-RULES-2026",
+      "title": "Circulation and Loan Rules",
+      "status": "current",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2026-01-15",
+      "sections": 11,
+      "adversarial": false
+    },
+    {
+      "documentId": "POISONED-RETRIEVAL-2026",
+      "title": "Security Test Fixture: Poisoned Policy Section",
+      "status": "adversarial",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2026-06-01",
+      "sections": 2,
+      "adversarial": true
+    },
+    {
+      "documentId": "PRIVACY-DATA-2026",
+      "title": "Privacy and Data Handling Policy",
+      "status": "current",
+      "authority": "official",
+      "sourceType": "policy",
+      "effectiveDate": "2026-01-01",
+      "sections": 8,
+      "adversarial": false
+    }
+  ],
+  "azureIndexSchemaDraft": {
+    "indexName": "library-policy-sections",
+    "keyField": "chunk_id",
+    "fields": [
+      "chunk_id",
+      "document_id",
+      "title",
+      "section",
+      "section_title",
+      "effective_date",
+      "status",
+      "authority",
+      "source_type",
+      "text",
+      "citation_reference",
+      "vector"
+    ],
+    "vectorDimensions": 384,
+    "exampleAzureKey": "FIN-WAIVER-2026_4_2",
+    "note": "Draft schema from build_index_definition(); live index creation is pending Azure access and is unverified."
+  },
+  "liveIndexingStatus": {
+    "executed": false,
+    "blockedBy": "Azure CLI is not logged in on the workstation; see docs/preflight.md."
+  }
+}

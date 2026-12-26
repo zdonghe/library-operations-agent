@@ -1,0 +1,113 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  LibraryOps.Domain -> C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\src\LibraryOps.Domain\bin\Debug\net10.0\LibraryOps.Domain.dll
+  LibraryOps.Application -> C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\src\LibraryOps.Application\bin\Debug\net10.0\LibraryOps.Application.dll
+  LibraryOps.Infrastructure -> C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\src\LibraryOps.Infrastructure\bin\Debug\net10.0\LibraryOps.Infrastructure.dll
+  LibraryOps.UnitTests -> C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\tests\LibraryOps.UnitTests\bin\Debug\net10.0\LibraryOps.UnitTests.dll
+Test run for C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\tests\LibraryOps.UnitTests\bin\Debug\net10.0\LibraryOps.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.17]   Discovering: LibraryOps.UnitTests
+[xUnit.net 00:00:00.26]   Discovered:  LibraryOps.UnitTests
+[xUnit.net 00:00:00.32]   Starting:    LibraryOps.UnitTests
+  Passed LibraryOps.UnitTests.Domain.ValueObjectTests.PolicyCitation_validates_fields_and_builds_reference [18 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_rejects_non_positive_waivers(amount: 0) [18 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_rejects_non_positive_waivers(amount: -5) [< 1 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_cannot_be_waived_from_terminal_status(status: Void) [2 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_cannot_be_waived_from_terminal_status(status: Paid) [< 1 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_cannot_be_waived_from_terminal_status(status: Waived) [< 1 ms]
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.Execution_requires_approved_status_matching_approval_and_idempotency_key [28 ms]
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.Expired_waiver_blocks_decisions_and_execution [1 ms]
+  Passed LibraryOps.UnitTests.Domain.ValueObjectTests.Ids_validate_format_and_generated_ids_have_expected_shape [8 ms]
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.AuditEvent_validates_fields_and_payload [4 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Loan_enforces_date_and_return_status_consistency [7 ms]
+  Passed LibraryOps.UnitTests.Domain.ValueObjectTests.Money_subtraction_rejects_negative_result [4 ms]
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.Draft_starts_pending_with_normalized_fields [3 ms]
+  Passed LibraryOps.UnitTests.Domain.ValueObjectTests.Money_rejects_negative_and_over_precise_amounts [1 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_full_waiver_marks_it_waived_and_applies_once [5 ms]
+[xUnit.net 00:00:00.47]   Finished:    LibraryOps.UnitTests
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.Draft_requires_positive_amount_reason_evidence_and_citations [2 ms]
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.Approval_and_rejection_only_work_from_pending_with_matching_approval [1 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_constructor_rejects_invalid_amount_and_status_combinations [2 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_partial_waiver_updates_outstanding_and_status [< 1 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.Fine_rejects_waiver_above_outstanding_balance [< 1 ms]
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.Rejected_waiver_is_terminal_and_cannot_be_executed [1 ms]
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.WaiverExecution_validates_inputs [2 ms]
+  Passed LibraryOps.UnitTests.Domain.FineAndLoanTests.LibraryHours_validates_open_and_closed_days [3 ms]
+  Passed LibraryOps.UnitTests.Domain.WaiverAndApprovalTests.Approval_validates_window_decisions_and_expiry [11 ms]
+
+Test Run Successful.
+Total tests: 24
+     Passed: 24
+ Total time: 3.9291 Seconds
+  LibraryOps.Api -> C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\src\LibraryOps.Api\bin\Debug\net10.0\LibraryOps.Api.dll
+  
+  GenerateOpenApiDocuments:
+    dotnet "C:\Users\Dong\.nuget\packages\microsoft.extensions.apidescription.server\10.0.16\build\../tools/dotnet-getdocument.dll" --assembly "C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\src\LibraryOps.Api\bin\Debug\net10.0\LibraryOps.Api.dll" --file-list "obj\LibraryOps.Api.OpenApiFiles.cache" --framework ".NETCoreApp,Version=v10.0" --output "C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\contracts\openapi" --project "LibraryOps.Api" --assets-file "C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\src\LibraryOps.Api\obj\project.assets.json" --platform "AnyCPU" --file-name ops-service-openapi
+  Generating document named 'v1'.
+  Using discovered `GenerateAsync` overload with version parameter.
+  Writing document named 'v1' to 'C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\contracts\openapi\ops-service-openapi.json'.
+  LibraryOps.IntegrationTests -> C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\tests\LibraryOps.IntegrationTests\bin\Debug\net10.0\LibraryOps.IntegrationTests.dll
+Test run for C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\apps\ops-service\tests\LibraryOps.IntegrationTests\bin\Debug\net10.0\LibraryOps.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.03] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.25]   Discovering: LibraryOps.IntegrationTests
+[xUnit.net 00:00:00.32]   Discovered:  LibraryOps.IntegrationTests
+[xUnit.net 00:00:00.37]   Starting:    LibraryOps.IntegrationTests
+[testcontainers.org 00:00:00.27] Connected to Docker:
+  Host: tcp://localhost:2375/
+  Server Version: 29.1.3
+  Kernel Version: 6.18.58.1-microsoft-standard-WSL2
+  API Version: 1.52
+  Operating System: Ubuntu 24.04.5 LTS
+  Total Memory: 7.56 GB
+[testcontainers.org 00:00:00.60] Docker container c93ba9143fa9 created
+[testcontainers.org 00:00:00.68] Start Docker container c93ba9143fa9
+[testcontainers.org 00:00:00.81] Wait for Docker container c93ba9143fa9 to complete readiness checks
+[testcontainers.org 00:00:01.88] Docker container c93ba9143fa9 ready
+[testcontainers.org 00:00:01.95] Docker container 34cd4d25ef97 created
+[testcontainers.org 00:00:01.96] Start Docker container 34cd4d25ef97
+[testcontainers.org 00:00:02.08] Wait for Docker container 34cd4d25ef97 to complete readiness checks
+[testcontainers.org 00:00:02.10] Execute "/bin/sh -c find /opt/mssql-tools*/bin/sqlcmd -type f -print -quit" at Docker container 34cd4d25ef97
+[testcontainers.org 00:00:02.19] Execute "/opt/mssql-tools18/bin/sqlcmd -C -b -r 1 -d master -Q SELECT 1;" at Docker container 34cd4d25ef97
+[testcontainers.org 00:00:07.18] Execute "/opt/mssql-tools18/bin/sqlcmd -C -b -r 1 -d master -Q SELECT 1;" at Docker container 34cd4d25ef97
+[testcontainers.org 00:00:07.25] Docker container 34cd4d25ef97 ready
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Partial_waiver_leaves_fine_partially_paid [1 s]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Concurrent_executions_with_same_key_execute_exactly_once [584 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Execution_requires_matching_approved_unexpired_approval_and_key [532 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Execution_happy_path_changes_fine_once_and_writes_complete_audit_trail [523 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Execution_retries_never_execute_twice_and_same_key_for_other_waiver_conflicts [516 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Approval_is_idempotent_for_duplicate_requests_and_creates_one_audit_event_set [450 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Draft_rejects_unknown_fine_bad_amount_inactive_fine_and_duplicate_active_request [438 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Pending_approval_listing_contains_draft_with_fine_and_loan_details [494 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Concurrent_approvals_result_in_one_decision_and_one_audit_pair [491 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Concurrent_executions_with_different_keys_execute_exactly_once [468 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Rejection_requires_comment_is_terminal_and_frees_fine_for_new_draft [499 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Pending_approval_expires_on_decision_attempt_and_returns_409_style_error [420 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Requester_cannot_approve_or_reject_own_request [461 ms]
+  Passed LibraryOps.IntegrationTests.WaiverWorkflowServiceTests.Draft_creates_pending_waiver_and_approval_without_changing_fine_balance [414 ms]
+  Passed LibraryOps.IntegrationTests.SchemaAndSeedTests.Seed_covers_required_business_cases_with_synthetic_data [495 ms]
+  Passed LibraryOps.IntegrationTests.SchemaAndSeedTests.Migrations_apply_and_seed_is_idempotent [390 ms]
+  Passed LibraryOps.IntegrationTests.SchemaAndSeedTests.Database_has_required_constraints_indexes_and_append_only_trigger [440 ms]
+  Passed LibraryOps.IntegrationTests.RestApiTests.Rejection_requires_comment_is_terminal_and_does_not_change_balance [1 s]
+  Passed LibraryOps.IntegrationTests.RestApiTests.Draft_validation_and_missing_actor_return_problem_details [26 ms]
+  Passed LibraryOps.IntegrationTests.RestApiTests.Draft_and_approval_flow_executes_once_and_audit_trail_is_ordered [298 ms]
+  Passed LibraryOps.IntegrationTests.RestApiTests.Health_endpoints_and_openapi_document_are_available [294 ms]
+  Passed LibraryOps.IntegrationTests.RestApiTests.Read_endpoints_return_seed_records_and_rfc7807_errors [254 ms]
+  Passed LibraryOps.IntegrationTests.PersistenceConstraintTests.Audit_events_are_append_only_at_db_and_ef_layers [398 ms]
+[testcontainers.org 00:00:27.74] Delete Docker container 34cd4d25ef97
+[xUnit.net 00:00:28.61]   Finished:    LibraryOps.IntegrationTests
+  Passed LibraryOps.IntegrationTests.PersistenceConstraintTests.Database_rejects_duplicate_active_waiver_and_invalid_rows [406 ms]
+  Passed LibraryOps.IntegrationTests.McpProtocolTests.Invalid_tool_arguments_are_rejected_without_side_effects_and_unknown_tools_fail_protocol [746 ms]
+  Passed LibraryOps.IntegrationTests.McpProtocolTests.Unapproved_waiver_cannot_execute_via_mcp_and_approval_enables_exactly_once_execution [103 ms]
+  Passed LibraryOps.IntegrationTests.McpProtocolTests.ListTools_exposes_allowlisted_tools_with_annotations_and_schemas [54 ms]
+  Passed LibraryOps.IntegrationTests.McpProtocolTests.Read_only_tools_return_data_and_invalid_inputs_are_tool_errors [65 ms]
+
+Test Run Successful.
+Total tests: 28
+     Passed: 28
+ Total time: 32.3400 Seconds
+
+Attachments:
+  C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\docs\evidence\tmp\dotnet-coverage\fb8086c4-b216-4119-bcb5-f4f26833ffa3\coverage.cobertura.xml
+  C:\Users\Dong\Documents\Code\job_projects\IBM_Agentic_AI\library-operations-agent\docs\evidence\tmp\dotnet-coverage\07a5eeb0-48f0-498e-aea1-07fc0f3aefb0\coverage.cobertura.xml

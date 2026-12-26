@@ -1,0 +1,96 @@
+name: security
+
+on:
+  pull_request:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  dependency-review:
+    name: Dependency review (pull requests)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+  dependency-audit:
+    name: Dependency audit (Python, npm, NuGet)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.15"
+      - name: Python dependency audit
+        run: |
+          uv export --frozen --all-packages --no-dev --no-emit-workspace --format requirements-txt > requirements-audit.txt
+          uvx pip-audit -r requirements-audit.txt --strict
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: npm audit
+        working-directory: apps/web
+        run: npm audit --audit-level=high
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: NuGet vulnerability scan
+        run: |
+          dotnet restore apps/ops-service/LibraryOps.sln
+          dotnet list apps/ops-service/LibraryOps.sln package --vulnerable --include-transitive --format json > nuget-vulnerable.json
+          cat nuget-vulnerable.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: |
+            requirements-audit.txt
+            nuget-vulnerable.json
+
+  container-scan:
+    name: Trivy image scan for all app images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images locally for scanning
+        run: |
+          docker build -f apps/ops-service/Dockerfile -t loa-ops:scan .
+          docker build -f apps/policy-mcp/Dockerfile -t loa-policy:scan .
+          docker build -f apps/agent-api/Dockerfile -t loa-agent:scan .
+          docker build -f apps/web/Dockerfile -t loa-web:scan apps/web
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: loa-ops:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: loa-policy:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: loa-agent:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: loa-web:scan
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"

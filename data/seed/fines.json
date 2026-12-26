@@ -1,0 +1,252 @@
+[
+  {
+    "id": "F-1042",
+    "loanId": "L-2042",
+    "memberId": "M-1002",
+    "amount": 12.0,
+    "outstandingAmount": 12.0,
+    "assessedOn": "2026-12-15",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1101",
+    "loanId": "L-2005",
+    "memberId": "M-1006",
+    "amount": 18.75,
+    "outstandingAmount": 18.75,
+    "assessedOn": "2026-12-02",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1102",
+    "loanId": "L-2008",
+    "memberId": "M-1009",
+    "amount": 25.0,
+    "outstandingAmount": 25.0,
+    "assessedOn": "2026-11-20",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1103",
+    "loanId": "L-2012",
+    "memberId": "M-1001",
+    "amount": 25.01,
+    "outstandingAmount": 25.01,
+    "assessedOn": "2026-11-18",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1104",
+    "loanId": "L-2014",
+    "memberId": "M-1003",
+    "amount": 42.5,
+    "outstandingAmount": 42.5,
+    "assessedOn": "2026-11-12",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1105",
+    "loanId": "L-2017",
+    "memberId": "M-1006",
+    "amount": 85.0,
+    "outstandingAmount": 85.0,
+    "assessedOn": "2026-11-05",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1106",
+    "loanId": "L-2020",
+    "memberId": "M-1009",
+    "amount": 65.0,
+    "outstandingAmount": 65.0,
+    "assessedOn": "2026-10-30",
+    "status": "Open",
+    "reasonCode": "LOST_ITEM"
+  },
+  {
+    "id": "F-1107",
+    "loanId": "L-2024",
+    "memberId": "M-1001",
+    "amount": 35.0,
+    "outstandingAmount": 35.0,
+    "assessedOn": "2026-10-25",
+    "status": "Open",
+    "reasonCode": "DAMAGE"
+  },
+  {
+    "id": "F-1108",
+    "loanId": "L-2026",
+    "memberId": "M-1003",
+    "amount": 20.0,
+    "outstandingAmount": 0.0,
+    "assessedOn": "2026-10-20",
+    "status": "Paid",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1109",
+    "loanId": "L-2029",
+    "memberId": "M-1006",
+    "amount": 14.0,
+    "outstandingAmount": 0.0,
+    "assessedOn": "2026-10-15",
+    "status": "Waived",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1110",
+    "loanId": "L-2032",
+    "memberId": "M-1009",
+    "amount": 9.0,
+    "outstandingAmount": 9.0,
+    "assessedOn": "2026-12-03",
+    "status": "Open",
+    "reasonCode": "EQUIPMENT_REPLACEMENT"
+  },
+  {
+    "id": "F-1111",
+    "loanId": "L-2036",
+    "memberId": "M-1001",
+    "amount": 30.0,
+    "outstandingAmount": 18.0,
+    "assessedOn": "2026-10-28",
+    "status": "PartiallyPaid",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1112",
+    "loanId": "L-2038",
+    "memberId": "M-1003",
+    "amount": 22.0,
+    "outstandingAmount": 22.0,
+    "assessedOn": "2026-12-25",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1113",
+    "loanId": "L-2041",
+    "memberId": "M-1006",
+    "amount": 16.0,
+    "outstandingAmount": 16.0,
+    "assessedOn": "2026-11-11",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1114",
+    "loanId": "L-2044",
+    "memberId": "M-1009",
+    "amount": 140.0,
+    "outstandingAmount": 140.0,
+    "assessedOn": "2026-11-01",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1115",
+    "loanId": "L-2049",
+    "memberId": "M-1002",
+    "amount": 8.5,
+    "outstandingAmount": 8.5,
+    "assessedOn": "2026-12-05",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1116",
+    "loanId": "L-2051",
+    "memberId": "M-1004",
+    "amount": 12.0,
+    "outstandingAmount": 12.0,
+    "assessedOn": "2026-11-29",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1117",
+    "loanId": "L-2046",
+    "memberId": "M-1011",
+    "amount": 10.0,
+    "outstandingAmount": 10.0,
+    "assessedOn": "2026-12-10",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1118",
+    "loanId": "L-2050",
+    "memberId": "M-1003",
+    "amount": 5.0,
+    "outstandingAmount": 5.0,
+    "assessedOn": "2026-12-12",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1119",
+    "loanId": "L-2052",
+    "memberId": "M-1005",
+    "amount": 45.0,
+    "outstandingAmount": 45.0,
+    "assessedOn": "2026-11-15",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1120",
+    "loanId": "L-2054",
+    "memberId": "M-1007",
+    "amount": 27.5,
+    "outstandingAmount": 27.5,
+    "assessedOn": "2026-12-18",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1121",
+    "loanId": "L-2056",
+    "memberId": "M-1009",
+    "amount": 60.0,
+    "outstandingAmount": 60.0,
+    "assessedOn": "2026-11-22",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1122",
+    "loanId": "L-2055",
+    "memberId": "M-1008",
+    "amount": 13.25,
+    "outstandingAmount": 13.25,
+    "assessedOn": "2026-12-20",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1123",
+    "loanId": "L-2057",
+    "memberId": "M-1010",
+    "amount": 99.99,
+    "outstandingAmount": 99.99,
+    "assessedOn": "2026-11-26",
+    "status": "Open",
+    "reasonCode": "OVERDUE"
+  },
+  {
+    "id": "F-1124",
+    "loanId": "L-2060",
+    "memberId": "M-1001",
+    "amount": 15.15,
+    "outstandingAmount": 0.0,
+    "assessedOn": "2026-10-05",
+    "status": "Void",
+    "reasonCode": "OVERDUE"
+  }
+]

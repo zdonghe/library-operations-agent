@@ -1,0 +1,2 @@
+VALID   agent-api.openapi.json: openapi=3.1.0 paths=9 operations=9
+VALID   ops-service-openapi.json: openapi=3.1.1 paths=12 operations=12
