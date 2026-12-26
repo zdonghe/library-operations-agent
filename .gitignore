@@ -1,0 +1,56 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.local.json
+appsettings.Development.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# .NET
+**/bin/
+**/obj/
+*.user
+TestResults/
+coverage*.xml
+coverage*.json
+*.trx
+
+# Node / web
+node_modules/
+apps/web/dist/
+apps/web/playwright-report/
+apps/web/test-results/
+apps/web/coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Azure / infra local state
+.azure/
+infra/main.json
+*.azd-state
+.terraform/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Evidence temp and raw large artifacts
+docs/evidence/tmp/
+*.log
