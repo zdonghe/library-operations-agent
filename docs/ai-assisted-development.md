@@ -76,6 +76,7 @@ IBM's candidate AI policy permits AI for resume clarity, interview preparation, 
   - Docker compose ops-service needed migrations on startup (seeding would fail on empty SQL); added `MigrateOnStartup` option and set in compose/Bicep.
   - Gitleaks first run flagged third-party files in `.venv` and synthetic fixture text in generated evidence; added documented allowlist excluding non-committed dependency trees and generated evidence (not source `.env`).
 - First GitHub Actions main CI run (51904153227) passed Python, .NET, Web, E2E, CodeQL but failed security job setup because `aquasecurity/trivy-action@0.28.0` did not exist; updated action tags (trivy-action v0.36.0, sbom-action v0.24.4, gitleaks-action v3.0.0, dependency-review v5.0.1, azure/login v3.1.1) and re-ran: main run 51978614315 green across all 7 jobs (evidence `m5-ci-run.json`).
+- Follow-up CI hygiene: nine Dependabot major-version PRs failed checks (stale branches plus incompatible majors such as TypeScript 7, .NET 11, xunit runner 4, action majors; Dependency Review also needed the repo dependency graph enabled, fixed through the vulnerability-alerts API). Closed the nine PRs, enabled Dependabot security updates/dependency graph, and added semver-major ignores to `.github/dependabot.yml`.
 - Not done: live Azure deployment, live Application Insights exporter wiring, deploy/live-eval workflow execution, local Trivy/CodeQL/SBOM runs (they ran in GitHub Actions).
 
 ### M6 - evaluation and red teaming
