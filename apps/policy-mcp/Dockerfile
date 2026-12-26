@@ -24,7 +24,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     POLICY_MCP_HOST=0.0.0.0 \
     POLICY_MCP_PORT=8091 \
     LIBRARY_OPS_MODE=offline
-RUN useradd --create-home --uid 10001 appuser
+RUN useradd --create-home --uid 10001 appuser \
+    && python -m pip install --no-cache-dir --upgrade \
+        "setuptools>=78.1.1" "urllib3>=2.8.1" "msgpack>=1.2.3" \
+    && python -m pip uninstall -y pip \
+    && rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13/site-packages/pip-*.dist-info /usr/local/bin/pip*
 COPY --from=build /src/.venv /app/.venv
 COPY data/policies /app/data/policies
 USER appuser

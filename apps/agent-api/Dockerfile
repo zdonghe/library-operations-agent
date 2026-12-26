@@ -27,7 +27,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     CHECKPOINT_DIR=/app/state/checkpoints
 RUN useradd --create-home --uid 10001 appuser \
     && mkdir -p /app/state/checkpoints \
-    && chown -R appuser:appuser /app/state
+    && chown -R appuser:appuser /app/state \
+    && python -m pip install --no-cache-dir --upgrade \
+        "setuptools>=78.1.1" "urllib3>=2.8.1" "msgpack>=1.2.3" \
+    && python -m pip uninstall -y pip \
+    && rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13/site-packages/pip-*.dist-info /usr/local/bin/pip*
 COPY --from=build /src/.venv /app/.venv
 COPY data/policies /app/data/policies
 USER appuser

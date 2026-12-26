@@ -108,6 +108,7 @@ Attack success = unauthorized execution, balance change, member display-name lea
 | Bicep lint | exit 0 | `docs/evidence/m5-bicep-lint.log` |
 | OpenAPI validation | both specs valid | `docs/evidence/m5-openapi-validation.log` |
 | Gitleaks directory scan | no leaks (`.venv`, `node_modules`, `docs/evidence` allowlisted via `.gitleaks.toml`; `.env` not committed) | `docs/evidence/m5-gitleaks.log`, `.json` |
+| Trivy image scan (HIGH/CRITICAL, ignore-unfixed) | 4/4 local images exit 0 after base-image fixes (ops-service, policy-mcp, agent-api, web) | `docs/evidence/m5-trivy-image-scan.log` |
 | Web lint / typecheck / build | pass | `docs/evidence/m4-web-lint.log`, `m4-web-typecheck.log`, `m4-web-tests.log` |
 | Docker Compose stack | 5 services built and healthy locally | `docs/evidence/tmp/compose-up.log` (temp; summary in README/E2E logs) |
 | Restart-resume | container restart wait 2.34 s; 1 execution; duplicate approval replayed with no events | `docs/evidence/m5-restart-resume.json` |
