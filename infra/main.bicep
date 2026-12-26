@@ -20,6 +20,10 @@ param entraAdminObjectId string
 @description('Sign-in name (UPN) of the Azure SQL Entra administrator.')
 param entraAdminLogin string
 
+@description('Principal type of the Entra SQL administrator and data-plane operator role assignments.')
+@allowed(['User', 'Group'])
+param entraAdminPrincipalType string = 'User'
+
 @description('Monthly budget amount for this resource group. Confirm during Azure pre-flight before deploying.')
 @minValue(1)
 param budgetAmountUsd int = 25
@@ -50,13 +54,17 @@ var appInsightsName = '${namePrefix}-appi'
 var environmentName = '${namePrefix}-env'
 var identityName = '${namePrefix}-id'
 var checkpointContainerName = 'workflow-checkpoints'
+var searchConnectionName = 'library-policy-search'
 
 // Built-in role definition ids
 var acrPullRole = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
 var blobDataContributorRole = 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
+var searchServiceContributorRole = '7ca78c08-252a-4471-8644-bb5ff32d4ba0'
+var searchIndexDataContributorRole = '8ebe5a00-799e-43f5-93ac-243d3dce84a7'
 var searchIndexDataReaderRole = '1407120a-92aa-4202-b7e9-c0e197c71c8f'
-var azureAiDeveloperRole = '64702f94-c441-49e6-a78b-ef80e0188fee'
-var cognitiveServicesOpenAiContributorRole = 'a001fd3d-188f-4b5d-821b-7da978bf7442'
+var foundryUserRole = '53ca6127-db72-4b80-b1b0-d745d6d5456d'
+var foundryProjectManagerRole = 'eadc314b-1a2d-4efa-be10-5d325db5065e'
+var cognitiveServicesUserRole = 'a97b65f3-24c7-4388-baec-2e87135dc908'
 var monitoringMetricsPublisherRole = '3913510d-42f4-4e42-8a64-420c390055eb'
 
 // ----------------------------------------------------------------------------- identity
@@ -210,6 +218,23 @@ resource foundryProject 'Microsoft.CognitiveServices/accounts/projects@2025-06-0
   }
 }
 
+// Foundry project connection used by the policy prompt agent's Azure AI Search tool.
+// AAD auth uses the Foundry project/account managed identity (granted Search Index Data Reader below).
+// The operator role assignments below let the deployment/indexing scripts manage index schema and data.
+resource foundrySearchConnection 'Microsoft.CognitiveServices/accounts/projects/connections@2025-06-01' = {
+  parent: foundryProject
+  name: searchConnectionName
+  properties: {
+    category: 'CognitiveSearch'
+    target: 'https://${search.name}.search.windows.net'
+    authType: 'AAD'
+    isSharedToAll: false
+    metadata: {
+      indexName: 'library-policy-sections'
+    }
+  }
+}
+
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
   parent: foundry
   name: chatModelName
@@ -275,7 +300,7 @@ resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
     restrictOutboundNetworkAccess: 'Disabled'
     administrators: {
       administratorType: 'ActiveDirectory'
-      principalType: 'User'
+      principalType: entraAdminPrincipalType
       login: entraAdminLogin
       sid: entraAdminObjectId
       tenantId: tenant().tenantId
@@ -485,7 +510,7 @@ resource policyMcpApp 'Microsoft.App/containerApps@2024-03-01' = {
             }
             {
               name: 'AZURE_OPENAI_ENDPOINT'
-              value: foundry.properties.endpoint
+              value: 'https://${foundry.name}.services.ai.azure.com/'
             }
             {
               name: 'FOUNDRY_EMBEDDING_DEPLOYMENT'
@@ -746,21 +771,57 @@ resource projectIdentitySearchReader 'Microsoft.Authorization/roleAssignments@20
   }
 }
 
-resource identityFoundryDeveloper 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(foundry.id, containerIdentity.id, azureAiDeveloperRole)
+resource identityFoundryUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(foundry.id, containerIdentity.id, foundryUserRole)
   scope: foundry
   properties: {
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', azureAiDeveloperRole)
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', foundryUserRole)
     principalId: containerIdentity.properties.principalId
     principalType: 'ServicePrincipal'
   }
 }
 
-resource identityOpenAiContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(foundry.id, containerIdentity.id, cognitiveServicesOpenAiContributorRole)
+// Operator/data-plane roles needed by the deployment path:
+// - Search Service Contributor + Search Index Data Contributor: create/update the index and upload documents.
+// - Foundry Project Manager: create/update the policy prompt agent and read project connections.
+// These assignments target the Entra admin/operator identity from deployment parameters.
+resource operatorSearchServiceContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(search.id, entraAdminObjectId, searchServiceContributorRole)
+  scope: search
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', searchServiceContributorRole)
+    principalId: entraAdminObjectId
+    principalType: entraAdminPrincipalType
+  }
+}
+
+resource operatorSearchIndexDataContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(search.id, entraAdminObjectId, searchIndexDataContributorRole)
+  scope: search
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', searchIndexDataContributorRole)
+    principalId: entraAdminObjectId
+    principalType: entraAdminPrincipalType
+  }
+}
+
+resource operatorFoundryProjectManager 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(foundry.id, entraAdminObjectId, foundryProjectManagerRole)
   scope: foundry
   properties: {
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', cognitiveServicesOpenAiContributorRole)
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', foundryProjectManagerRole)
+    principalId: entraAdminObjectId
+    principalType: entraAdminPrincipalType
+  }
+}
+
+// Prompt Shields data-plane access: Cognitive Services User scoped to the Content Safety account
+// (the container identity authenticates with Microsoft Entra ID; local auth is disabled).
+resource identityContentSafetyUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(contentSafety.id, containerIdentity.id, cognitiveServicesUserRole)
+  scope: contentSafety
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', cognitiveServicesUserRole)
     principalId: containerIdentity.properties.principalId
     principalType: 'ServicePrincipal'
   }
@@ -809,9 +870,15 @@ resource budget 'Microsoft.Consumption/budgets@2023-05-01' = if (length(budgetAl
 output AZURE_LOCATION string = location
 output AZURE_RESOURCE_GROUP string = resourceGroup().name
 output containerIdentityClientId string = containerIdentity.properties.clientId
+output containerIdentityName string = containerIdentity.name
 output containerRegistryLoginServer string = acr.properties.loginServer
 output foundryProjectEndpoint string = 'https://${foundry.name}.services.ai.azure.com/api/projects/${foundryProject.name}'
+output foundryAccountEndpoint string = 'https://${foundry.name}.services.ai.azure.com/'
 output foundryAccountName string = foundry.name
+output foundryProjectName string = foundryProject.name
+output foundrySearchConnectionId string = foundrySearchConnection.id
+output foundrySearchConnectionName string = foundrySearchConnection.name
+output searchName string = search.name
 output searchEndpoint string = 'https://${search.name}.search.windows.net'
 output contentSafetyEndpoint string = 'https://${contentSafety.name}.cognitiveservices.azure.com'
 output storageAccountUrl string = 'https://${storage.name}.blob.${environment().suffixes.storage}'

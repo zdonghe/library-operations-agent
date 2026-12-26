@@ -14,5 +14,5 @@
 8. Logs: `docker compose logs -f agent-api ops-service policy-mcp web`.
 
 Notes:
-- Ops service applies EF migrations and synthetic seed data at startup in compose (`LibraryOps__MigrateOnStartup=true`, `SeedOnStartup=true`); Azure SQL uses the same mechanism, with the identity grant in `scripts/azure/grant_sql_identity.sql`.
+- Ops service applies EF migrations and synthetic seed data at startup in compose (`LibraryOps__MigrateOnStartup=true`, `SeedOnStartup=true`); Azure SQL uses the same mechanism after `pwsh -File scripts/azure/grant_sql_identity.ps1` grants `db_datareader`/`db_datawriter`/`db_ddladmin` to the container identity (the wrapper runs `scripts/azure/grant_sql_identity.sql` with persistent sqlcmd variable `containerIdentityName`).
 - Agent API uses `POLICY_AS_OF_DATE`/`AGENT_AS_OF_DATE` (2026-12-25 in compose) so deterministic demos match the synthetic fines.

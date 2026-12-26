@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 using LibraryOps.Api.Endpoints;
 using LibraryOps.Api.Errors;
 using LibraryOps.Api.Mcp;
@@ -18,6 +19,19 @@ builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<DomainExceptionHandler>();
 builder.Services.AddOpenApi();
 builder.Services.AddHttpContextAccessor();
+
+// Application Insights export is opt-in per environment: only Azure Container Apps
+// receive APPLICATIONINSIGHTS_CONNECTION_STRING from Bicep. Local runs and tests
+// keep the default no-exporter path so no telemetry leaves the process.
+var appInsightsConnectionString = builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"];
+if (!string.IsNullOrWhiteSpace(appInsightsConnectionString))
+{
+    builder.Services.AddOpenTelemetry().UseAzureMonitor(options =>
+    {
+        options.ConnectionString = appInsightsConnectionString;
+    });
+}
+
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<LibraryOpsDbContext>("sql", tags: ["ready"]);
 

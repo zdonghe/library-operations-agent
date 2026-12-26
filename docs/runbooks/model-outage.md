@@ -15,8 +15,8 @@
 3. Golden eval regression: `uv run python scripts/eval/run_eval.py --mode offline`; robustness tasks R-003..R-011 cover timeouts, malformed outputs, budget.
 
 ## Live recovery (unverified until Azure access)
-1. Verify Foundry/OpenAI deployment health, model deployment name/version, quota (429s), and managed identity RBAC (Azure AI Developer / Cognitive Services OpenAI Contributor).
-2. Check Container App replicas and egress; inspect Application Insights traces when wired.
+1. Verify Foundry/OpenAI deployment health, model deployment name/version, quota (429s), and managed identity RBAC (Foundry User on the Foundry account; Cognitive Services User on the Content Safety account; Search Index Data Reader for the policy agent).
+2. Check Container App replicas and egress; inspect Application Insights requests/dependencies/traces once live export is verified (exporters wired, gated on `APPLICATIONINSIGHTS_CONNECTION_STRING`).
 3. If model latency spikes, keep write flows fail-closed; reduce concurrent load, raise min replicas temporarily, or queue heavy evaluation jobs outside peak.
 4. If switching model deployment, update `FOUNDRY_CHAT_MODEL` and rerun golden live evaluation + record deployment name/version in evidence; do not claim prior metrics apply.
 5. Rollback via `docs/runbooks/rollback.md`.

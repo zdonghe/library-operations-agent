@@ -1,6 +1,6 @@
-Trivy image scan (HIGH,CRITICAL, ignore-unfixed) local evidence 2026-12-26T14:19:09.9410901-05:00
+Trivy image scan (HIGH,CRITICAL, ignore-unfixed) local evidence 2026-12-26T14:50:38.9184483-05:00
 Images: ops-service, policy-mcp, agent-api, web
 library-operations-agent-ops-service:latest exit=0 
 library-operations-agent-policy-mcp:latest exit=0 
 library-operations-agent-agent-api:latest exit=0 
-library-operations-agent-web:latest exit=0 
+library-operations-agent-web:latest exit=0

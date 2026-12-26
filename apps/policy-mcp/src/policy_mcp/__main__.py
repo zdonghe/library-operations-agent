@@ -8,6 +8,7 @@ import os
 
 import uvicorn
 
+from library_ops_common.observability import configure_observability
 from policy_mcp.server import create_app
 
 
@@ -21,6 +22,7 @@ def main() -> None:
         level=os.environ.get("LOG_LEVEL", "INFO").upper(),
         format='{"level":"%(levelname)s","logger":"%(name)s","message":"%(message)s"}',
     )
+    configure_observability("library-policy-mcp")
     app = create_app()
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning", access_log=False)
 

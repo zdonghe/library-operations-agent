@@ -43,7 +43,7 @@ Trust boundary: the agent never talks to SQL. All writes pass through the .NET s
 | Area | Result | Raw evidence |
 |---|---|---|
 | .NET tests | 24 unit + 28 integration passed; integration line coverage 69.06% (branch 35.52%), unit-only 41.26% | [tests log](docs/evidence/m1-dotnet-tests.log), [coverage](docs/evidence/m1-dotnet-coverage.json) |
-| Python tests | 73 unit/offline passed, 6 full-stack skipped when stack is down; 75.85% statement coverage | [tests log](docs/evidence/m3-python-tests.log), [coverage](docs/evidence/m3-python-coverage.json) |
+| Python tests | 83 unit/offline passed, 6 full-stack skipped when stack is down; 76.95% statement coverage | [tests log](docs/evidence/m5-live-readiness-python-tests.log), [coverage](docs/evidence/m5-live-readiness-python-coverage.json) |
 | Web tests | 12 Vitest tests passed; 86.30% statements / 86.18% lines; lint, typecheck, build pass | [tests log](docs/evidence/m4-web-tests.log), [coverage](docs/evidence/m4-web-coverage.json) |
 | E2E + accessibility | 4/4 Playwright scenarios passed against the full Docker Compose stack, including axe checks (0 violations) | [E2E log](docs/evidence/m4-playwright-e2e.log), [JSON](docs/evidence/m4-playwright-e2e.json) |
 | Full-stack integration | 6/6 tests passed through nginx -> BFF -> MCP/.NET/SQL | [log](docs/evidence/m5-full-stack-pytest.log) |
@@ -104,14 +104,18 @@ azd env new library-ops-dev
 azd env set AZURE_LOCATION canadacentral
 azd env set ENTRA_ADMIN_OBJECT_ID <entra-object-id>
 azd env set ENTRA_ADMIN_LOGIN <upn>
+# Set FOUNDRY_PROJECT_ENDPOINT, AZURE_AI_SEARCH_ENDPOINT, AZURE_OPENAI_ENDPOINT,
+# FOUNDRY_EMBEDDING_DEPLOYMENT and related values from `azd env get-values`
 azd provision
-# apply scripts/azure/grant_sql_identity.sql as the Entra admin
+pwsh -File scripts/azure/grant_sql_identity.ps1 -EvidencePath docs/evidence/m5-sql-identity-grant.json
 azd deploy
-uv run python scripts/index-policies/index_policies.py --mode live
-uv run python scripts/provision-agents/provision_foundry_agent.py
+uv run python scripts/index-policies/index_policies.py --mode live --json docs/evidence/m2-azure-index.json
+uv run python scripts/provision-agents/provision_foundry_agent.py --evidence docs/evidence/m3-foundry-agent.json
 ```
 
-Full steps and unverified items: [docs/runbooks/azure-deploy.md](docs/runbooks/azure-deploy.md). `infra/main.bicep` provisions Foundry, Azure AI Search, Content Safety, Azure SQL (Entra-only), Container Registry, Storage, Log Analytics, Application Insights, Container Apps (web + agent-api external; ops-service + policy-mcp internal), a user-assigned identity with scoped RBAC, and an optional monthly budget. No keys or connection strings are stored in app settings or images.
+`azd provision` also creates the Foundry project connection `library-policy-search` to Azure AI Search, grants the operator Search + Foundry Project Manager data-plane roles, and lets the provisioning script resolve the search connection automatically. The SQL wrapper temporarily allows the operator IPv4 address, runs the Entra-authenticated grant with retries, and removes the firewall rule afterwards. Application Insights exporter wiring is implemented in agent-api/policy-mcp (`configure_observability`) and ops-service (`UseAzureMonitor`) and unit/build checked, but live export is unverified until Azure deployment.
+
+Full steps and unverified items: [docs/runbooks/azure-deploy.md](docs/runbooks/azure-deploy.md). `infra/main.bicep` provisions Foundry, the project search connection, Azure AI Search, Content Safety, Azure SQL (Entra-only), Container Registry, Storage, Log Analytics, Application Insights, Container Apps (web + agent-api external; ops-service + policy-mcp internal), a user-assigned identity with scoped RBAC, operator data-plane roles, and an optional monthly budget. No keys or connection strings are stored in app settings or images.
 
 ## Cost and teardown
 
@@ -126,7 +130,7 @@ Full steps and unverified items: [docs/runbooks/azure-deploy.md](docs/runbooks/a
 - Microsoft Agent Framework and Semantic Kernel: Agent Framework is the primary orchestration framework; Semantic Kernel is documented as its predecessor with a migration relationship, not claimed as hands-on code.
 - Foundry Agent Service scope: only the policy Q&A agent is intended to run there; ops workflows and approvals stay in the BFF/.NET service. The live Foundry path is unverified.
 - Prompt-injection defence is defence in depth, not complete; offline detection is heuristic. Live Prompt Shields behaviour is unverified.
-- No live Azure or Foundry metrics, no peer usability sessions (0), no recorded demo video. GitHub Actions CI is green (run 51996166704 on `f6fc6b7`) and the security workflow passes on manual dispatch (run 51996179432); deploy and live-eval workflows need Azure OIDC/variables and remain unexecuted.
+- No live Azure or Foundry metrics, no peer usability sessions (0), no recorded demo video. GitHub Actions CI is green (run 51996166704 on `f6fc6b7`) and the security workflow passes on manual dispatch (run 51996179432); deploy and live-eval workflows need Azure OIDC/variables and remain unexecuted. Application Insights exporter wiring is implemented and offline-tested, but live trace export is unverified.
 - See [docs/limitations.md](docs/limitations.md) and [docs/qualification-coverage.md](docs/qualification-coverage.md) for the full honest gap register.
 
 ## Documentation map
