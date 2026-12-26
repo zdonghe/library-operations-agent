@@ -15,7 +15,7 @@ COPY apps/policy-mcp/src ./apps/policy-mcp/src
 COPY apps/agent-api/src ./apps/agent-api/src
 RUN uv sync --frozen --no-dev --no-editable --package library-policy-mcp
 
-FROM python:3.13-slim AS final
+FROM python:3.15-slim AS final
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
