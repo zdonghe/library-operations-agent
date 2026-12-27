@@ -1,0 +1,166 @@
+{
+  "generatedAtUtc": "2026-12-27T20:37:11.8099023Z",
+  "subscription": {
+    "displayName": "Azure for Students",
+    "quotaId": "AzureForStudents_2018-01-01",
+    "spendingLimit": "On",
+    "state": "Enabled"
+  },
+  "region": "westus3",
+  "resourceGroup": "rg-library-ops-dev3",
+  "endpoints": {
+    "webUrl": "\"https://loa-7ym66bhgbe6b6-web.gentlesand-df15a7b2.westus3.azurecontainerapps.io\"",
+    "agentApiUrl": "\"https://loa-7ym66bhgbe6b6-agent.gentlesand-df15a7b2.westus3.azurecontainerapps.io\"",
+    "searchEndpoint": "\"https://loa-7ym66bhgbe6b6-search.search.windows.net\"",
+    "foundryProjectEndpoint": "\"https://loa-7ym66bhgbe6b6-foundry.services.ai.azure.com/api/projects/library-ops\"",
+    "contentSafetyEndpoint": "\"https://loa-7ym66bhgbe6b6-safety.cognitiveservices.azure.com\""
+  },
+  "containerApps": [
+    {
+      "external": true,
+      "fqdn": "loa-7ym66bhgbe6b6-web.gentlesand-df15a7b2.westus3.azurecontainerapps.io",
+      "image": "loa7ym66bhgbe6b6.azurecr.io/library-operations-agent/web-library-ops-dev3:azd-deploy-1798402117",
+      "latestRevision": "loa-7ym66bhgbe6b6-web--azd-1798402204",
+      "name": "loa-7ym66bhgbe6b6-web"
+    },
+    {
+      "external": false,
+      "fqdn": "loa-7ym66bhgbe6b6-policy.internal.gentlesand-df15a7b2.westus3.azurecontainerapps.io",
+      "image": "loa7ym66bhgbe6b6.azurecr.io/library-operations-agent/policy-mcp-library-ops-dev3:azd-deploy-1798402484",
+      "latestRevision": "loa-7ym66bhgbe6b6-policy--azd-1798402490",
+      "name": "loa-7ym66bhgbe6b6-policy"
+    },
+    {
+      "external": false,
+      "fqdn": "loa-7ym66bhgbe6b6-ops.internal.gentlesand-df15a7b2.westus3.azurecontainerapps.io",
+      "image": "loa7ym66bhgbe6b6.azurecr.io/library-operations-agent/ops-service-library-ops-dev3:azd-deploy-1798402121",
+      "latestRevision": "loa-7ym66bhgbe6b6-ops--azd-1798402170",
+      "name": "loa-7ym66bhgbe6b6-ops"
+    },
+    {
+      "external": true,
+      "fqdn": "loa-7ym66bhgbe6b6-agent.gentlesand-df15a7b2.westus3.azurecontainerapps.io",
+      "image": "loa7ym66bhgbe6b6.azurecr.io/library-operations-agent/agent-api-library-ops-dev3:azd-deploy-1798402148",
+      "latestRevision": "loa-7ym66bhgbe6b6-agent--azd-1798402154",
+      "name": "loa-7ym66bhgbe6b6-agent"
+    }
+  ],
+  "resources": [
+    {
+      "location": "westus3",
+      "name": "loa7ym66bhgbe6b6",
+      "sku": "Standard_LRS",
+      "type": "Microsoft.Storage/storageAccounts"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-logs",
+      "sku": null,
+      "type": "Microsoft.OperationalInsights/workspaces"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-id",
+      "sku": null,
+      "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-sql",
+      "sku": null,
+      "type": "Microsoft.Sql/servers"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-safety",
+      "sku": "S0",
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-foundry",
+      "sku": "S0",
+      "type": "Microsoft.CognitiveServices/accounts"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-search",
+      "sku": "free",
+      "type": "Microsoft.Search/searchServices"
+    },
+    {
+      "location": "westus3",
+      "name": "loa7ym66bhgbe6b6",
+      "sku": "Basic",
+      "type": "Microsoft.ContainerRegistry/registries"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-appi",
+      "sku": null,
+      "type": "Microsoft.Insights/components"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-env",
+      "sku": null,
+      "type": "Microsoft.App/managedEnvironments"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-sql/master",
+      "sku": "GP_SYSTEM",
+      "type": "Microsoft.Sql/servers/databases"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-sql/LibraryOps",
+      "sku": "Basic",
+      "type": "Microsoft.Sql/servers/databases"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-web",
+      "sku": null,
+      "type": "Microsoft.App/containerApps"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-policy",
+      "sku": null,
+      "type": "Microsoft.App/containerApps"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-foundry/library-ops",
+      "sku": null,
+      "type": "Microsoft.CognitiveServices/accounts/projects"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-ops",
+      "sku": null,
+      "type": "Microsoft.App/containerApps"
+    },
+    {
+      "location": "westus3",
+      "name": "loa-7ym66bhgbe6b6-agent",
+      "sku": null,
+      "type": "Microsoft.App/containerApps"
+    },
+    {
+      "location": "global",
+      "name": "Application Insights Smart Detection",
+      "sku": null,
+      "type": "microsoft.insights/actiongroups"
+    }
+  ],
+  "sqlIdentityGrantEvidence": "docs/evidence/m5-sql-identity-grant.json",
+  "indexEvidence": "docs/evidence/m2-azure-index.json",
+  "foundryAgentEvidence": "docs/evidence/m3-foundry-agent.json",
+  "liveWorkflowEvidence": "docs/evidence/m5-live-workflow.json",
+  "liveEvalEvidence": "docs/evidence/m6-live-eval.json",
+  "liveRedTeamEvidence": "docs/evidence/m6-red-team-live.json",
+  "appInsightsEvidence": "docs/evidence/m5-appinsights-live.json",
+  "note": "Live environment used Azure for Students prepaid credit with spendingLimit On and no payment method; torn down after evidence capture."
+}

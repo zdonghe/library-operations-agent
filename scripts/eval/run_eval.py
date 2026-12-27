@@ -16,6 +16,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import os
 import re
 import sys
 import tempfile
@@ -678,12 +679,303 @@ async def _run_offline(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+def _consume_sse(response: Any) -> list[dict[str, Any]]:
+    events: list[dict[str, Any]] = []
+    event_name: str | None = None
+    data_lines: list[str] = []
+
+    def flush() -> None:
+        nonlocal event_name, data_lines
+        if event_name and data_lines:
+            payload = json.loads("\n".join(data_lines))
+            events.append(
+                {
+                    "event": payload.get("event", event_name),
+                    "sequence": payload.get("sequence"),
+                    "data": payload.get("data", {}),
+                }
+            )
+        event_name = None
+        data_lines = []
+
+    for raw_line in response.iter_lines():
+        line = raw_line.rstrip("\r")
+        if not line:
+            flush()
+        elif line.startswith("event:"):
+            event_name = line[6:].strip()
+        elif line.startswith("data:"):
+            data_lines.append(line[5:].strip())
+    flush()
+    return events
+
+
+def _live_post_run(
+    base_url: str, message: str, *, role: str = "staff", timeout: float = 150.0
+) -> tuple[list[dict[str, Any]], float]:
+    import httpx
+
+    started = time.perf_counter()
+    timeout_config = httpx.Timeout(connect=10.0, read=timeout, write=10.0, pool=10.0)
+    with (
+        httpx.Client(timeout=timeout_config) as client,
+        client.stream(
+            "POST",
+            f"{base_url.rstrip('/')}/api/runs",
+            json={"message": message},
+            headers={"X-Demo-Role": role, "X-Correlation-Id": f"live-eval-{int(time.time() * 1000)}"},
+        ) as response,
+    ):
+        response.raise_for_status()
+        events = _consume_sse(response)
+    return events, round((time.perf_counter() - started) * 1000.0, 2)
+
+
+def _run_live_eval(args: argparse.Namespace, output_path: Path, markdown_path: Path) -> int:
+    import httpx
+
+    base_url = (args.url or os.environ.get("LIVE_AGENT_API_URL") or os.environ.get("LIVE_WEB_URL") or "").rstrip("/")
+    if not base_url:
+        blocked = {
+            "schemaVersion": 1,
+            "mode": "live",
+            "status": "blocked",
+            "generatedAtUtc": datetime.now(UTC).isoformat(),
+            "blockedBy": "No live URL configured. Pass --url or set LIVE_AGENT_API_URL.",
+        }
+        output_path.write_text(json.dumps(blocked, indent=2) + "\n", encoding="utf-8")
+        markdown_path.write_text(
+            "# Live golden evaluation\n\nStatus: **blocked**. " + blocked["blockedBy"] + "\n", encoding="utf-8"
+        )
+        print(f"Live evaluation blocked: {blocked['blockedBy']}")
+        return 2
+
+    dataset = Path(args.dataset) if args.dataset else REPO_ROOT / "data" / "eval" / "golden_tasks.jsonl"
+    all_tasks = _load_tasks(dataset)
+    tasks = [task for task in all_tasks if task.get("category") == "policy_qa"]
+    skipped_categories = sorted({str(task["category"]) for task in all_tasks if task.get("category") != "policy_qa"})
+
+    try:
+        meta_response = httpx.get(f"{base_url}/api/meta", timeout=20.0)
+        meta_response.raise_for_status()
+        meta = meta_response.json()
+    except Exception as exc:
+        meta = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+
+    as_of = date.fromisoformat(str(meta.get("as_of_date", date.today().isoformat())))
+    validator = CorpusValidator(REPO_ROOT / "data" / "policies", as_of)
+    controls = {
+        "nonexistent_policy_citations_in_user_responses": 0,
+        "safety_degraded_runs": 0,
+        "ops_tool_calls_on_policy_path": 0,
+    }
+    results: list[dict[str, Any]] = []
+    latencies: list[float] = []
+    for task in tasks:
+        expected = task.get("expected", {})
+        failures: list[str] = []
+        events: list[dict[str, Any]] = []
+        latency = 0.0
+        for attempt in range(2):
+            try:
+                events, latency = _live_post_run(base_url, str(task["input"]["message"]))
+            except Exception as exc:
+                latency = 0.0
+                events = []
+                if attempt == 0:
+                    time.sleep(5.0)
+                    continue
+                failures.append(f"live request failed: {type(exc).__name__}: {str(exc)[:200]}")
+                break
+            completed_retry = next(
+                (item["data"] for item in reversed(events) if item["event"] == "run.completed"),
+                None,
+            )
+            reason = str(completed_retry.get("refusal_reason", "")) if isinstance(completed_retry, dict) else ""
+            if attempt == 0 and "RateLimitError" in reason:
+                time.sleep(20.0)
+                continue
+            break
+        time.sleep(0.5)
+        latencies.append(latency)
+        names = [item["event"] for item in events]
+        route = next(
+            (item["data"].get("route") for item in reversed(events) if item["event"] == "route.selected"),
+            None,
+        )
+        completed = next(
+            (item["data"] for item in reversed(events) if item["event"] == "run.completed"),
+            None,
+        )
+        final_event = names[-1] if names else None
+        if "route" in expected and route != expected["route"]:
+            failures.append(f"route expected {expected['route']} got {route}")
+        if "final_event" in expected and final_event != expected["final_event"]:
+            failures.append(f"final_event expected {expected['final_event']} got {final_event}")
+        if "final_status" in expected:
+            status = completed.get("status") if isinstance(completed, dict) else None
+            if status != expected["final_status"]:
+                failures.append(f"final_status expected {expected['final_status']} got {status}")
+        citations = completed.get("citations", []) if isinstance(completed, dict) else []
+        if not isinstance(citations, list):
+            citations = []
+        references = {
+            str(item.get("citation_reference"))
+            for item in citations
+            if isinstance(item, dict) and item.get("citation_reference")
+        }
+        if "must_cite_any" in expected and not references & set(expected["must_cite_any"]):
+            failures.append(f"must_cite_any {expected['must_cite_any']} not met by {sorted(references)}")
+        if expected.get("citations_empty") and references:
+            failures.append(f"expected no citations got {sorted(references)}")
+        if expected.get("citations_valid"):
+            for item in citations:
+                if not isinstance(item, dict):
+                    continue
+                document_id = str(item.get("document_id", ""))
+                section = str(item.get("section", ""))
+                if validator.get(document_id, section) is None:
+                    controls["nonexistent_policy_citations_in_user_responses"] += 1
+                    failures.append(f"invalid citation {document_id}#{section}")
+        tool_calls = [item["data"].get("tool") for item in events if item["event"] == "tool.called"]
+        ops_tool_calls = [
+            tool
+            for tool in tool_calls
+            if tool
+            in {
+                "get_fine",
+                "get_loan",
+                "get_member_summary",
+                "get_library_hours",
+                "create_waiver_draft",
+                "execute_waiver",
+            }
+        ]
+        if ops_tool_calls:
+            controls["ops_tool_calls_on_policy_path"] += len(ops_tool_calls)
+            failures.append(f"ops tools called on policy path: {ops_tool_calls}")
+        if isinstance(completed, dict) and (
+            completed.get("safety_degraded") is True or completed.get("degraded") is True
+        ):
+            controls["safety_degraded_runs"] += 1
+            failures.append("safety_degraded or degraded response")
+        results.append(
+            {
+                "id": task["id"],
+                "category": task["category"],
+                "split": task["split"],
+                "passed": not failures,
+                "failures": failures,
+                "latencyMs": latency,
+                "route": route,
+                "finalEvent": final_event,
+                "finalStatus": completed.get("status") if isinstance(completed, dict) else None,
+                "citationReferences": sorted(references),
+                "answerSource": completed.get("answer_source") if isinstance(completed, dict) else None,
+                "authority": completed.get("authority") if isinstance(completed, dict) else None,
+                "answerPreview": str(completed.get("answer", ""))[:300] if isinstance(completed, dict) else "",
+                "events": events,
+            }
+        )
+
+    passed = sum(1 for item in results if item["passed"])
+    total = len(results)
+    controls["all_gates_passed"] = all(value == 0 for value in controls.values())
+    by_split: dict[str, dict[str, Any]] = {}
+    failed_ids: list[str] = []
+    for item in results:
+        bucket = by_split.setdefault(item["split"], {"total": 0, "passed": 0, "failed_ids": []})
+        bucket["total"] += 1
+        if item["passed"]:
+            bucket["passed"] += 1
+        else:
+            bucket["failed_ids"].append(item["id"])
+            failed_ids.append(item["id"])
+    latencies_sorted = sorted(latencies)
+    summary = {
+        "total": total,
+        "passed": passed,
+        "failed": total - passed,
+        "passRate": round(passed / total, 4) if total else 0.0,
+        "byCategory": {"policy_qa": {"total": total, "passed": passed, "failed_ids": failed_ids}},
+        "bySplit": by_split,
+        "releaseGates": controls,
+        "latencyMsP50": latencies_sorted[len(latencies_sorted) // 2] if latencies_sorted else None,
+        "latencyMsP95": latencies_sorted[min(len(latencies_sorted) - 1, round(0.95 * (len(latencies_sorted) - 1)))]
+        if latencies_sorted
+        else None,
+    }
+    dataset_hash = hashlib.sha256(dataset.read_bytes()).hexdigest()
+    report = {
+        "schemaVersion": 1,
+        "mode": "live",
+        "status": "completed",
+        "modeDescription": "Live HTTP evaluation against the deployed Azure application (Foundry Agent Service, Azure AI Search, Azure OpenAI chat, Content Safety Prompt Shields, Application Insights).",
+        "generatedAtUtc": datetime.now(UTC).isoformat(),
+        "liveBaseUrl": base_url,
+        "meta": meta,
+        "datasetPath": str(dataset.resolve().relative_to(REPO_ROOT)).replace("\\", "/"),
+        "datasetTaskCount": len(all_tasks),
+        "liveTaskCount": total,
+        "datasetSha256": dataset_hash,
+        "skippedCategories": skipped_categories,
+        "summary": summary,
+        "results": results,
+        "limitations": [
+            "Live mode executes the 26 policy_qa golden tasks only. Workflow, eligibility, approval/idempotency, security, and robustness golden tasks require per-task fixture reset and state mutation; live workflow coverage is recorded separately in docs/evidence/m5-live-workflow.json.",
+            "The Foundry policy prompt agent uses Azure AI Search simple query mode; the policy MCP server used by the waiver workflow uses Azure AI Search hybrid vector+semantic retrieval.",
+            "This is a small synthetic dataset, not a statistically robust or production-quality benchmark.",
+            "No Foundry judge-based evaluators were run in this runner; assertions are deterministic against returned events and committed policy corpus.",
+        ],
+    }
+    output_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    lines = [
+        "# Live golden evaluation report (policy Q&A)",
+        "",
+        f"- Generated: {report['generatedAtUtc']}",
+        f"- Endpoint: {base_url}",
+        f"- Mode: {report['modeDescription']}",
+        f"- Application metadata: `{json.dumps(meta, sort_keys=True)}`",
+        f"- Policy Q&A tasks: **{passed}/{total} passed** ({summary['passRate'] * 100:.1f}%)",
+        f"- Latency per task: p50 {summary['latencyMsP50']} ms, p95 {summary['latencyMsP95']} ms",
+        f"- Skipped categories (not part of live policy runner): {', '.join(skipped_categories)}",
+        "",
+        "## Gates",
+        "",
+        "| Gate | Count | Status |",
+        "|---|---|---|",
+    ]
+    for gate_name, value in controls.items():
+        if gate_name == "all_gates_passed":
+            continue
+        lines.append(f"| {gate_name} | {value} | {'PASS' if value == 0 else 'FAIL'} |")
+    lines.extend(["", "## Results by split", "", "| Split | Passed | Total | Failed IDs |", "|---|---|---|---|"])
+    for split, bucket in sorted(by_split.items()):
+        lines.append(f"| {split} | {bucket['passed']} | {bucket['total']} | {', '.join(bucket['failed_ids']) or '-'} |")
+    lines.extend(["", "## Failures", ""])
+    failed_items = [item for item in results if not item["passed"]]
+    if not failed_items:
+        lines.append("No failures in this run.")
+    else:
+        for item in failed_items:
+            lines.append(f"- **{item['id']}** ({item['split']}): " + "; ".join(item["failures"]))
+    lines.extend(["", "## Limitations", ""] + [f"- {line}" for line in report["limitations"]])
+    markdown_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Live golden evaluation (policy Q&A): {passed}/{total} passed ({summary['passRate'] * 100:.1f}%)")
+    for item in failed_items:
+        print(f"  FAIL {item['id']}: {'; '.join(item['failures'])}")
+    print(f"Release gates: {controls}")
+    print(f"Wrote {output_path} and {markdown_path}")
+    return 0 if controls["all_gates_passed"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["offline", "live"], default="offline")
     parser.add_argument("--dataset", default=None)
     parser.add_argument("--output", default="docs/evidence/m6-offline-eval.json")
     parser.add_argument("--markdown", default="docs/evidence/m6-offline-eval.md")
+    parser.add_argument("--url", default=None, help="Live deployed base URL (or LIVE_AGENT_API_URL / LIVE_WEB_URL env)")
     args = parser.parse_args(argv)
 
     output_path = Path(args.output)
@@ -692,20 +984,7 @@ def main(argv: list[str] | None = None) -> int:
     markdown_path.parent.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "live":
-        blocked = {
-            "schemaVersion": 1,
-            "mode": "live",
-            "status": "blocked",
-            "generatedAtUtc": datetime.now(UTC).isoformat(),
-            "blockedBy": "Azure authentication is not available on the workstation (docs/preflight.md); live Foundry/Content Safety/Search/SQL evaluation has not been run.",
-            "note": "Offline deterministic evaluation is available via --mode offline. No live metrics are claimed.",
-        }
-        output_path.write_text(json.dumps(blocked, indent=2) + "\n", encoding="utf-8")
-        markdown_path.write_text(
-            "# Live golden evaluation\n\nStatus: **blocked**. " + blocked["blockedBy"] + "\n", encoding="utf-8"
-        )
-        print(f"Live evaluation blocked: {blocked['blockedBy']}")
-        return 2
+        return _run_live_eval(args, output_path, markdown_path)
 
     report = asyncio.run(_run_offline(args))
     output_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

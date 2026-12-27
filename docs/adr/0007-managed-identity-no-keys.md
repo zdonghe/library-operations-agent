@@ -1,6 +1,6 @@
 # ADR-0007: Managed identity and keyless authentication design
 
-- Status: accepted (Azure deployment unverified)
+- Status: accepted (live-verified Dec 27, 2026 in `westus3`; env torn down after evidence capture)
 - Date: 2026-12-26
 
 ## Context
@@ -15,4 +15,4 @@ Secrets in app settings, images, source, or deployment outputs create leak risk.
 
 ## Consequences
 - No secrets in git or images (Gitleaks clean locally).
-- Role assignment IDs/API versions and managed identity behavior with Azure SQL/Foundry must be validated when Azure login is available; may require adjustment.
+- Role assignment IDs, API versions, managed-identity SQL grants, ACR pull, Foundry/Search tool auth, Prompt Shields auth, and App Insights export were live-verified in `westus3` (`docs/evidence/m5-live-deployment.json`, `m5-sql-identity-grant.json`, `m2-azure-index.json`, `m3-foundry-agent.json`, `m5-appinsights-live.json`). Foundry account/project identities also needed Search Service Contributor plus Search Index Data Reader on the Search service for the agent Search tool to succeed. Azure Blob checkpoint restart-resume was not live-tested.

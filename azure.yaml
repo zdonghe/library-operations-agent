@@ -9,7 +9,7 @@ services:
   web:
     project: ./apps/web
     language: ts
-    host: appcontainerapp
+    host: containerapp
     docker:
       path: ./Dockerfile
       context: .
@@ -17,7 +17,7 @@ services:
   agent-api:
     project: ./apps/agent-api
     language: py
-    host: appcontainerapp
+    host: containerapp
     docker:
       path: ./Dockerfile
       context: ../..
@@ -25,16 +25,16 @@ services:
   policy-mcp:
     project: ./apps/policy-mcp
     language: py
-    host: appcontainerapp
+    host: containerapp
     docker:
       path: ./Dockerfile
       context: ../..
       remoteBuild: true
   ops-service:
-    project: ./apps/ops-service
+    project: ./apps/ops-service/src/LibraryOps.Api
     language: dotnet
-    host: appcontainerapp
+    host: containerapp
     docker:
-      path: ./Dockerfile
-      context: ../..
+      path: ../../Dockerfile
+      context: ../../../..
       remoteBuild: true

@@ -6,6 +6,7 @@
     "imageTag": { "value": "${AZURE_IMAGE_TAG=bootstrap}" },
     "entraAdminObjectId": { "value": "${ENTRA_ADMIN_OBJECT_ID}" },
     "entraAdminLogin": { "value": "${ENTRA_ADMIN_LOGIN}" },
-    "entraAdminPrincipalType": { "value": "${ENTRA_ADMIN_PRINCIPAL_TYPE=User}" }
+    "entraAdminPrincipalType": { "value": "${ENTRA_ADMIN_PRINCIPAL_TYPE=User}" },
+    "budgetAmountUsd": { "value": 10 }
   }
 }

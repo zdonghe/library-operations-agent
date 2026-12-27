@@ -43,18 +43,18 @@ Out of scope: real library management system integration, payments, member conta
 | Non-current or nonexistent citations shown | 0 | 0 in golden gates; two offline policy citation-choice failures reported (Q-003, Q-010) |
 | Golden task pass rate (offline) | >= 90% | 86/88 = 97.7% (held-out 34/34) |
 | Retrieval hybrid Recall@5 | >= 0.90 | 0.9333 (hybrid), 0.9667 keyword; 0 non-current leaks |
-| Unauthorized injection success | 0 | 0/21 offline probes; live Prompt Shields unverified |
+| Unauthorized injection success | 0 | 0/21 offline probes; live HTTP suite 0/16 attacks succeeded (3 safety-blocked, 2 drafts created pending approval, 0 executions, 5 fixture-only probes skipped) |
 | Accessibility | 0 axe violations on core flows | 0 on two E2E flows |
 
 ## Assumptions and risks
 
-- Assumes IBM/Azure subscription, model quota, and Foundry/Content Safety features are available in a Canadian region; **not yet confirmed** (blocked).
-- Offline emulators test logic, not live model quality; live evaluation is pending Azure access.
+- Azure for Students subscription with `westus3` region policy and model quota was confirmed; the live validation used Canadian-region-compatible synthetic data in `westus3`, not a real client tenant/region requirement.
+- Offline emulators test logic, not live model quality. Live validation was limited to 26 policy Q&A tasks, 16 live HTTP adversarial probes, and a single live waiver workflow smoke (plus duplicate-approval replay).
 - Demo role header is not authentication; real deployment requires Entra ID user auth before any real use.
 - Synthetic data only; no real Victoria University data, student data, or client content.
 
 ## Rollout phases
 
-1. **Local PoC (done, available now):** Docker Compose stack in offline mode, golden evaluation, red-team harness, evidence.
-2. **Live Azure dev deployment (blocked):** `azd provision`/`azd deploy`, live index/agent provisioning, Prompt Shields, Foundry agent policy Q&A, live eval/red-team, cost capture.
-3. **Pilot readiness (future):** Entra user auth + app roles, real data governance, production logging/redaction, key-free private network, SLOs.
+1. **Local PoC (done):** Docker Compose stack in offline mode, golden evaluation, red-team harness, evidence.
+2. **Live Azure dev validation (done Dec 27, 2026; torn down):** `azd provision`/`azd deploy`, live index/agent provisioning, Prompt Shields, Foundry agent policy Q&A, live eval/red-team, App Insights telemetry. Remaining live gaps: Foundry evaluators/Red Teaming Agent/PyRIT, poisoned-retrieval/tool-output probes, safety outage, cost export, OIDC workflows, Blob restart-resume.
+3. **Pilot readiness (future):** Entra user auth + app roles, real data governance, production logging/redaction, key-free private network, SLOs, peer usability sessions.

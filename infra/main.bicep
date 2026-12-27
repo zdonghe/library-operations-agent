@@ -8,7 +8,7 @@
 
 targetScope = 'resourceGroup'
 
-@description('Azure region for all resources. Prefer canadacentral when every service and model quota is available.')
+@description('Azure region for all resources. Choose a region where all services and model quotas are available.')
 param location string = resourceGroup().location
 
 @description('Container image tag applied by azd deploy (git SHA). Bootstrap placeholder is replaced on first deploy.')
@@ -26,7 +26,7 @@ param entraAdminPrincipalType string = 'User'
 
 @description('Monthly budget amount for this resource group. Confirm during Azure pre-flight before deploying.')
 @minValue(1)
-param budgetAmountUsd int = 25
+param budgetAmountUsd int = 10
 
 @description('Email addresses that receive budget alerts.')
 param budgetAlertEmails array = []
@@ -35,13 +35,14 @@ param budgetAlertEmails array = []
 @allowed(['free', 'basic'])
 param searchSku string = 'free'
 
-@description('Chat model deployment name used by Agent Framework and the Foundry policy agent.')
-param chatModelName string = 'gpt-5-mini'
+@description('Chat model deployment name used by Agent Framework and the Foundry policy agent. Must have quota in the chosen region.')
+param chatModelName string = 'gpt-4.1-mini'
 @description('Embedding model deployment name used for indexing and retrieval.')
 param embeddingModelName string = 'text-embedding-3-small'
 
 var suffix = uniqueString(resourceGroup().id)
 var namePrefix = 'loa-${suffix}'
+var bootstrapImage = 'mcr.microsoft.com/azuredocs/containerapps-helloworld:latest'
 var searchName = '${namePrefix}-search'
 var foundryName = '${namePrefix}-foundry'
 var safetyName = '${namePrefix}-safety'
@@ -238,15 +239,16 @@ resource foundrySearchConnection 'Microsoft.CognitiveServices/accounts/projects/
 resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
   parent: foundry
   name: chatModelName
+  dependsOn: [foundryProject, embeddingDeployment]
   sku: {
-    name: 'DataZoneStandard'
-    capacity: 10
+    name: 'GlobalStandard'
+    capacity: 100
   }
   properties: {
     model: {
       format: 'OpenAI'
       name: chatModelName
-      version: '2025-08-07'
+      version: '2025-04-14'
     }
     raiPolicyName: 'Microsoft.DefaultV2'
   }
@@ -255,9 +257,10 @@ resource chatDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-0
 resource embeddingDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
   parent: foundry
   name: embeddingModelName
+  dependsOn: [foundryProject]
   sku: {
-    name: 'Standard'
-    capacity: 10
+    name: 'GlobalStandard'
+    capacity: 50
   }
   properties: {
     model: {
@@ -311,7 +314,7 @@ resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
 
 resource sqlAllowAzure 'Microsoft.Sql/servers/firewallRules@2023-08-01' = {
   parent: sqlServer
-  name: 'AllowAllWindowsAzureIps'
+  name: 'AllowAllAzureIps'
   properties: {
     startIpAddress: '0.0.0.0'
     endIpAddress: '0.0.0.0'
@@ -334,10 +337,11 @@ resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
 }
 
 // ----------------------------------------------------------------------------- Container Apps environment
-resource containerEnvironment 'Microsoft.App/managedEnvironments@2024-03-01' = {
+resource containerEnvironment 'Microsoft.App/managedEnvironments@2026-07-01' = {
   name: environmentName
   location: location
   properties: {
+    environmentMode: 'ConsumptionOnly'
     zoneRedundant: false
     appLogsConfiguration: {
       destination: 'log-analytics'
@@ -406,7 +410,7 @@ resource opsServiceApp 'Microsoft.App/containerApps@2024-03-01' = {
       containers: [
         {
           name: 'ops-service'
-          image: '${acr.properties.loginServer}/ops-service:${imageTag}'
+          image: imageTag == 'bootstrap' ? bootstrapImage : '${acr.properties.loginServer}/ops-service:${imageTag}'
           env: concat(commonEnv, [
             {
               name: 'AZURE_SQL_SERVER'
@@ -490,7 +494,7 @@ resource policyMcpApp 'Microsoft.App/containerApps@2024-03-01' = {
       containers: [
         {
           name: 'policy-mcp'
-          image: '${acr.properties.loginServer}/policy-mcp:${imageTag}'
+          image: imageTag == 'bootstrap' ? bootstrapImage : '${acr.properties.loginServer}/policy-mcp:${imageTag}'
           env: concat(commonEnv, [
             {
               name: 'POLICY_MCP_HOST'
@@ -574,7 +578,7 @@ resource agentApiApp 'Microsoft.App/containerApps@2024-03-01' = {
       containers: [
         {
           name: 'agent-api'
-          image: '${acr.properties.loginServer}/agent-api:${imageTag}'
+          image: imageTag == 'bootstrap' ? bootstrapImage : '${acr.properties.loginServer}/agent-api:${imageTag}'
           env: concat(commonEnv, [
             {
               name: 'AGENT_API_HOST'
@@ -586,15 +590,27 @@ resource agentApiApp 'Microsoft.App/containerApps@2024-03-01' = {
             }
             {
               name: 'POLICY_MCP_URL'
-              value: 'http://${policyMcpApp.name}:8091/mcp'
+              value: 'https://${policyMcpApp.properties.configuration.ingress.fqdn}/mcp'
             }
             {
               name: 'OPS_API_URL'
-              value: 'http://${opsServiceApp.name}:8092'
+              value: 'https://${opsServiceApp.properties.configuration.ingress.fqdn}'
             }
             {
               name: 'OPS_MCP_URL'
-              value: 'http://${opsServiceApp.name}:8092/mcp'
+              value: 'https://${opsServiceApp.properties.configuration.ingress.fqdn}/mcp'
+            }
+            {
+              name: 'TOOL_TIMEOUT_SECONDS'
+              value: '30'
+            }
+            {
+              name: 'TOOL_MAX_RETRIES'
+              value: '2'
+            }
+            {
+              name: 'MAX_WORKFLOW_SECONDS'
+              value: '150'
             }
             {
               name: 'FOUNDRY_PROJECT_ENDPOINT'
@@ -694,8 +710,13 @@ resource webApp 'Microsoft.App/containerApps@2024-03-01' = {
       containers: [
         {
           name: 'web'
-          image: '${acr.properties.loginServer}/web:${imageTag}'
-          env: []
+          image: imageTag == 'bootstrap' ? bootstrapImage : '${acr.properties.loginServer}/web:${imageTag}'
+          env: [
+            {
+              name: 'AGENT_API_UPSTREAM'
+              value: 'https://${agentApiApp.properties.configuration.ingress.fqdn}'
+            }
+          ]
           resources: {
             cpu: json('0.25')
             memory: '0.5Gi'
@@ -766,6 +787,26 @@ resource projectIdentitySearchReader 'Microsoft.Authorization/roleAssignments@20
   scope: search
   properties: {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', searchIndexDataReaderRole)
+    principalId: foundryProject.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+resource foundryIdentitySearchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(search.id, foundry.id, searchServiceContributorRole)
+  scope: search
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', searchServiceContributorRole)
+    principalId: foundry.identity.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+resource projectIdentitySearchContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(search.id, foundryProject.id, searchServiceContributorRole)
+  scope: search
+  properties: {
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', searchServiceContributorRole)
     principalId: foundryProject.identity.principalId
     principalType: 'ServicePrincipal'
   }
@@ -872,6 +913,7 @@ output AZURE_RESOURCE_GROUP string = resourceGroup().name
 output containerIdentityClientId string = containerIdentity.properties.clientId
 output containerIdentityName string = containerIdentity.name
 output containerRegistryLoginServer string = acr.properties.loginServer
+output AZURE_CONTAINER_REGISTRY_ENDPOINT string = acr.properties.loginServer
 output foundryProjectEndpoint string = 'https://${foundry.name}.services.ai.azure.com/api/projects/${foundryProject.name}'
 output foundryAccountEndpoint string = 'https://${foundry.name}.services.ai.azure.com/'
 output foundryAccountName string = foundry.name
@@ -886,5 +928,5 @@ output azureSqlServer string = sqlServer.properties.fullyQualifiedDomainName
 output azureSqlDatabase string = sqlDatabase.name
 output webUrl string = 'https://${webApp.properties.configuration.ingress.fqdn}'
 output agentApiUrl string = 'https://${agentApiApp.properties.configuration.ingress.fqdn}'
-output opsServiceInternalUrl string = 'http://${opsServiceApp.name}:8092'
-output policyMcpInternalUrl string = 'http://${policyMcpApp.name}:8091/mcp'
+output opsServiceInternalUrl string = 'https://${opsServiceApp.properties.configuration.ingress.fqdn}'
+output policyMcpInternalUrl string = 'https://${policyMcpApp.properties.configuration.ingress.fqdn}/mcp'

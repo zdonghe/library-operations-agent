@@ -78,6 +78,9 @@ def build_policy_server(service: PolicyService) -> MCPServer:
             )
         except PolicyValidationError as exc:
             raise PolicyToolError(str(exc)) from None
+        except Exception:
+            LOGGER.exception("policy search failed")
+            raise PolicyToolError("Policy search is temporarily unavailable.") from None
 
     @server.tool(
         name="get_policy_section",

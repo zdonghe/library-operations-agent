@@ -14,7 +14,7 @@
 2. Verify budgets in env if a run failed on budget; reset stack state if corrupted: `docker compose down -v && docker compose up -d`.
 3. Golden eval regression: `uv run python scripts/eval/run_eval.py --mode offline`; robustness tasks R-003..R-011 cover timeouts, malformed outputs, budget.
 
-## Live recovery (unverified until Azure access)
+## Live recovery (live Foundry chat verified Dec 27, 2026)
 1. Verify Foundry/OpenAI deployment health, model deployment name/version, quota (429s), and managed identity RBAC (Foundry User on the Foundry account; Cognitive Services User on the Content Safety account; Search Index Data Reader for the policy agent).
 2. Check Container App replicas and egress; inspect Application Insights requests/dependencies/traces once live export is verified (exporters wired, gated on `APPLICATIONINSIGHTS_CONNECTION_STRING`).
 3. If model latency spikes, keep write flows fail-closed; reduce concurrent load, raise min replicas temporarily, or queue heavy evaluation jobs outside peak.

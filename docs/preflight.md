@@ -43,9 +43,9 @@ This file records what is verified on the development workstation and what is bl
 - `make` on Windows should be run from Git Bash or use the equivalent `pwsh`/`uv` commands directly. CI runs on Ubuntu.
 - Because several tools live outside the inherited machine PATH of already-running terminal sessions, new shells may need the user PATH refreshed. The user PATH was updated for future terminals.
 
-## 3. Azure access and quota pre-flight - BLOCKED
+## 3. Azure access and quota pre-flight - RESOLVED Dec 27, 2026
 
-Status: **not yet verified.**
+Status: **verified and live-validated.** See section 7 for the final subscription, region, quota, and live validation record. The text below is the original Dec 26 blocked pre-flight retained as history.
 
 Evidence at capture time: `az account show` returned "Not logged in (run az login)"; `azd auth login --check-status` returned "Not logged in".
 
@@ -83,8 +83,8 @@ Then record the results here and in a new `docs/evidence/m0-azure-preflight.json
 | Item | Status |
 |---|---|
 | Local tools verified and recorded | Done (this file + evidence JSON) |
-| Azure subscription and quotas confirmed | **Blocked**: no Azure login on workstation |
-| Budget and region chosen with rationale | Pending Azure login; candidate region `canadacentral` |
+| Azure subscription and quotas confirmed | **Done Dec 27, 2026**: Azure for Students, `westus3`, quota/policy checks and live deployment evidenced |
+| Budget and region chosen with rationale | **Done**: `westus3` required by subscription policy + model/SQL availability; `budgetAmountUsd=10`; student `spendingLimit: On` |
 | Public repo exists with README, license, project board, pre-flight evidence | Done: https://github.com/zdonghe/library-operations-agent (milestones, labels, and tracking issues created; GitHub Project board not created because the installed `gh` token lacks the `project` scope - `gh project create` returned missing scope error) |
 | No secrets committed | Verified by local Gitleaks scan (`docs/evidence/m5-gitleaks.log`); `.env` is ignored |
 
@@ -92,4 +92,23 @@ Then record the results here and in a new `docs/evidence/m0-azure-preflight.json
 
 - Downloaded Playwright Chromium for the E2E runs; `npx playwright install chromium` exited 0.
 - Installed Gitleaks 8.30.1 user-locally for a real secret scan; local scan clean after excluding `.venv`, `node_modules`, and generated synthetic evidence via `.gitleaks.toml`.
-- Azure authentication remained blocked throughout; `azd`/`az` live commands were not run.
+- Azure authentication remained blocked during the initial local build.
+
+## 7. Live Azure validation - Dec 27, 2026
+
+Azure for Students access was obtained and the full environment was live-validated, then torn down to stop credit usage.
+
+- Subscription: **Azure for Students** (`AzureForStudents_2018-01-01`), `state: Enabled`, `spendingLimit: On`, no payment method added.
+- Allowed regions from subscription policy: `belgiumcentral`, `northcentralus`, `westus3`, `canadacentral`, `westus2`.
+- `canadacentral`: no chat-model quota at preflight.
+- `eastus2`: rejected by subscription region policy.
+- `northcentralus`: rejected for new Azure SQL servers and did not accept the SQL server.
+- `westus3`: selected; all required providers registered (`Microsoft.CognitiveServices`, `Search`, `Sql`, `App`, `ContainerRegistry`, `Storage`, `OperationalInsights`, `Insights`, `ManagedIdentity`).
+- Model quotas verified in `westus3`: `OpenAI.GlobalStandard.gpt4.1-mini` 200, `OpenAI.GlobalStandard.text-embedding-3-small` 1000.
+- Deployed via `azd provision` and `azd deploy`: `rg-library-ops-dev3`, standard `ConsumptionOnly` Container Apps environment, Azure AI Search Free, Content Safety, Azure SQL, Foundry project/connection, Container Registry, Storage, Log Analytics, Application Insights.
+- Live verified: Foundry Agent Service prompt agent `library-policy-qa` (version 4) with Azure AI Search simple query tool; Azure AI Search index with 78 sections and 1536-dim embeddings; Agent Framework `gpt-4.1-mini` routing/planning/recommendation; .NET MCP + SQL calls; Python policy MCP hybrid semantic retrieval; Prompt Shields live screening; full waiver approval/execution and duplicate-approval replay; App Insights live telemetry.
+- Live policy evaluation: 22/26 policy Q&A tasks passed with 0 invalid citations, 0 safety-degraded runs, 0 ops-tool calls on the policy path; 4 failures documented in `docs/evidence/m6-live-eval.md`.
+- Live red-team: see `docs/evidence/m6-red-team-live.md`.
+- Evidence files: `docs/evidence/m0-azure-preflight.json`, `m2-azure-index.json`, `m3-foundry-agent.json`, `m5-sql-identity-grant.json`, `m5-live-workflow.json`, `m5-appinsights-live.json`, `m6-live-eval.*`, `m6-red-team-live.*`.
+- Teardown: `azd down --purge --force`; remaining soft-deleted Cognitive accounts purged manually if needed.
+- Actual credit consumption is not queryable through Azure Cost Management for this offer (`az consumption usage list` returned HTTP 422). No out-of-pocket charge is possible under the student offer spending limit.

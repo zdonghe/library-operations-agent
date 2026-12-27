@@ -1,6 +1,6 @@
 # ADR-0008: Durable workflow checkpoints at approval boundaries
 
-- Status: accepted (local file store verified; Azure Blob path unverified)
+- Status: accepted (local file store restart-resume verified; Blob container provisioned live but live Blob restart-resume not tested)
 - Date: 2026-12-26
 
 ## Context
@@ -11,4 +11,4 @@ Persist a `Checkpoint` record (run id, status, route, fine/waiver/approval ids, 
 
 ## Consequences
 - Real container restart-resume verified: `docs/evidence/m5-restart-resume.json` (2.34 s restart wait, one execution, audit order 7 events).
-- Azure Blob path is unverified; live mode without storage URL warns and falls back to local files (not shared across replicas).
+- Azure Blob checkpoint container was created and wired in the live deployment, but a live restart-resume against Blob was not executed; local file-store restart-resume is verified. Live mode without storage URL warns and falls back to local files (not shared across replicas).

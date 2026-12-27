@@ -1,0 +1,27 @@
+{
+  "generatedAtUtc": "2026-12-27T19:52:32.758486+00:00",
+  "mode": "live-azure-ai-search",
+  "status": "succeeded",
+  "corpus": {
+    "documents": 10,
+    "sections": 87,
+    "currentSections": 78,
+    "supersededSections": 9,
+    "adversarialSections": 0,
+    "currentDocuments": 8
+  },
+  "index": {
+    "index": "library-policy-sections",
+    "documentsIndexed": 78,
+    "vectorDimensions": 1536,
+    "embedder": "azure-openai:text-embedding-3-small",
+    "useSemantic": true
+  },
+  "azure": {
+    "searchEndpointHost": "loa-7ym66bhgbe6b6-search.search.windows.net",
+    "indexName": "library-policy-sections",
+    "semanticRanker": true,
+    "embeddingDeployment": "text-embedding-3-small",
+    "authentication": "Microsoft Entra ID (DefaultAzureCredential); no keys"
+  }
+}

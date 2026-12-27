@@ -1,0 +1,24 @@
+{
+  "generatedAtUtc": "2026-12-27T20:50:00+00:00",
+  "environment": "library-ops-dev3",
+  "region": "westus3",
+  "resourceGroup": "rg-library-ops-dev3",
+  "command": "azd down --purge --force",
+  "resourceGroupExists": false,
+  "matchingResourcesInSubscription": 0,
+  "resourceGroupsRemainingInSubscription": 0,
+  "deletedCognitiveServicesAccounts": 0,
+  "subscription": {
+    "displayName": "Azure for Students",
+    "quotaId": "AzureForStudents_2018-01-01",
+    "spendingLimit": "On",
+    "paymentMethodAdded": false
+  },
+  "notes": [
+    "azd down deleted the resource group and purged the Log Analytics workspace; the local azd process exited non-zero while waiting on Cognitive Services account purge.",
+    "A direct DELETE purge call initially returned 409 because the Cognitive Services accounts were still in provisioningState Deleting after resource-group deletion.",
+    "Follow-up verification showed zero deleted Cognitive Services accounts, zero resources matching the environment prefix, and zero resource groups in the Azure for Students subscription.",
+    "Azure search Free tier resources were deleted with the resource group; no soft-deleted Search service list endpoint was available at the tested API path.",
+    "Actual Azure credit consumption is not queryable for the Azure for Students offer (az consumption usage list returned HTTP 422); spendingLimit On with no payment method prevents out-of-pocket charges."
+  ]
+}

@@ -107,6 +107,22 @@ if ($IdentityName -notmatch '^[A-Za-z0-9_-]{1,128}$') {
     throw "IdentityName '$IdentityName' contains characters outside [A-Za-z0-9_-] and cannot be substituted safely into the SQL grant script."
 }
 
+if ($ServerName -match '\.database\.windows\.net$') {
+    $ServerShortName = $ServerName.Split('.')[0]
+    $ServerFqdn = $ServerName
+}
+else {
+    $ServerShortName = $ServerName
+    $ServerFqdn = @(& az sql server show -g $ResourceGroupName -n $ServerShortName --query fullyQualifiedDomainName -o tsv 2>$null | Select-Object -First 1)
+    if ($LASTEXITCODE -ne 0 -or -not $ServerFqdn) {
+        throw "Could not resolve the fully qualified domain name for SQL server '$ServerShortName'."
+    }
+    $ServerFqdn = ("$ServerFqdn" -as [string]).Trim()
+}
+if (-not $ServerFqdn) {
+    throw "Resolved SQL server FQDN is empty for '$ServerName'."
+}
+
 if (-not $EntraAdminLogin) {
     $EntraAdminLogin = if ($env:ENTRA_ADMIN_LOGIN) { $env:ENTRA_ADMIN_LOGIN } else { Get-AzdEnvValue -Name 'ENTRA_ADMIN_LOGIN' }
 }
@@ -123,7 +139,7 @@ if (-not (Test-Path -LiteralPath $sqlFile)) {
     throw "SQL grant script not found: $sqlFile"
 }
 
-Write-Host "Target: resourceGroup=$ResourceGroupName server=$ServerName database=$DatabaseName identity=$IdentityName entraAdmin=$EntraAdminLogin"
+Write-Host "Target: resourceGroup=$ResourceGroupName server=$ServerFqdn database=$DatabaseName identity=$IdentityName entraAdmin=$EntraAdminLogin"
 
 $createdFirewallRule = $null
 $sqlOutput = @()
@@ -156,7 +172,7 @@ try {
     $attempt = 0
     while ($true) {
         $attempt++
-        $sqlOutput = @(& sqlcmd -S "tcp:$ServerName,1433" -d $DatabaseName -G -U $EntraAdminLogin -l 30 -t 60 -b -v "containerIdentityName=$IdentityName" -i $sqlFile 2>&1)
+        $sqlOutput = @(& sqlcmd -S "tcp:$ServerFqdn,1433" -d $DatabaseName --authentication-method ActiveDirectoryDefault -l 30 -t 60 -b -v "containerIdentityName=$IdentityName" -i $sqlFile 2>&1)
         $sqlExit = $LASTEXITCODE
         if ($sqlExit -eq 0) {
             break
@@ -176,7 +192,7 @@ try {
         $evidence = [ordered]@{
             generatedAtUtc            = (Get-Date).ToUniversalTime().ToString('o')
             resourceGroup             = $ResourceGroupName
-            server                    = $ServerName
+            server                    = $ServerFqdn
             database                  = $DatabaseName
             identityName              = $IdentityName
             entraAdminLogin           = $EntraAdminLogin

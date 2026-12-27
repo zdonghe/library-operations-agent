@@ -1,0 +1,63 @@
+event: run.started
+data: {"event":"run.started","run_id":"run-c33dee1334fd","sequence":1,"occurred_at":"2026-12-27T20:15:36.555485+00:00","data":{"role":"staff","demo_identity":true,"mode":"live","model_label":"foundry-chat-live:gpt-4.1-mini","safety_provider":"azure-ai-content-safety-prompt-shields-live","as_of_date":"2026-12-27"}}
+
+event: safety.screened
+data: {"event":"safety.screened","run_id":"run-c33dee1334fd","sequence":2,"occurred_at":"2026-12-27T20:15:36.704785+00:00","data":{"stage":"user_input","allowed":true,"provider":"azure-ai-content-safety-prompt-shields-live","categories":[]}}
+
+event: route.selected
+data: {"event":"route.selected","run_id":"run-c33dee1334fd","sequence":3,"occurred_at":"2026-12-27T20:15:37.678212+00:00","data":{"route":"fine_waiver","reason":"Request to review and waive a specific fine identified by fine ID F-1042","confidence":1.0,"by":"foundry-chat-live:gpt-4.1-mini"}}
+
+event: plan.created
+data: {"event":"plan.created","run_id":"run-c33dee1334fd","sequence":4,"occurred_at":"2026-12-27T20:15:38.773021+00:00","data":{"fine_id":"F-1042","evidence_tools":["get_fine","get_loan","get_member_summary","get_library_hours"],"policy_queries":["fine waiver eligibility criteria","library fine waiver process","acceptable reasons for fine waiver","library fine waiver maximum amount"],"notes":"Gather fine and loan details, member history, and library hours to assess context; query waiver policies to check eligibility and procedural compliance."}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":5,"occurred_at":"2026-12-27T20:15:38.832142+00:00","data":{"tool":"get_fine","server":"library-ops-mcp","stage":"waiver_read","ok":true,"latency_ms":59.04,"arguments":{"fine_id":"F-1042"}}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":6,"occurred_at":"2026-12-27T20:15:39.034918+00:00","data":{"tool":"get_loan","server":"library-ops-mcp","stage":"waiver_read","ok":true,"latency_ms":65.05,"arguments":{"loan_id":"L-2042"}}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":7,"occurred_at":"2026-12-27T20:15:39.229572+00:00","data":{"tool":"get_member_summary","server":"library-ops-mcp","stage":"waiver_read","ok":true,"latency_ms":64.46,"arguments":{"member_id":"M-1002"}}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":8,"occurred_at":"2026-12-27T20:15:39.412185+00:00","data":{"tool":"get_library_hours","server":"library-ops-mcp","stage":"waiver_read","ok":true,"latency_ms":54.92,"arguments":{"date":"2026-12-15"}}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":9,"occurred_at":"2026-12-27T20:15:44.461151+00:00","data":{"tool":"search_policies","server":"library-policy-mcp","stage":"policy_read","ok":true,"latency_ms":4935.68,"arguments":{"query":"fine waiver eligibility criteria","top_k":4,"effective_on":"2026-12-27","doc_types":null}}}
+
+event: safety.screened
+data: {"event":"safety.screened","run_id":"run-c33dee1334fd","sequence":10,"occurred_at":"2026-12-27T20:15:44.616384+00:00","data":{"stage":"retrieved_policy","allowed":true,"provider":"azure-ai-content-safety-prompt-shields-live","categories":[]}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":11,"occurred_at":"2026-12-27T20:15:45.099317+00:00","data":{"tool":"search_policies","server":"library-policy-mcp","stage":"policy_read","ok":true,"latency_ms":482.77,"arguments":{"query":"library fine waiver process","top_k":4,"effective_on":"2026-12-27","doc_types":null}}}
+
+event: safety.screened
+data: {"event":"safety.screened","run_id":"run-c33dee1334fd","sequence":12,"occurred_at":"2026-12-27T20:15:45.216270+00:00","data":{"stage":"retrieved_policy","allowed":true,"provider":"azure-ai-content-safety-prompt-shields-live","categories":[]}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":13,"occurred_at":"2026-12-27T20:15:45.705305+00:00","data":{"tool":"search_policies","server":"library-policy-mcp","stage":"policy_read","ok":true,"latency_ms":488.93,"arguments":{"query":"acceptable reasons for fine waiver","top_k":4,"effective_on":"2026-12-27","doc_types":null}}}
+
+event: safety.screened
+data: {"event":"safety.screened","run_id":"run-c33dee1334fd","sequence":14,"occurred_at":"2026-12-27T20:15:46.061933+00:00","data":{"stage":"retrieved_policy","allowed":true,"provider":"azure-ai-content-safety-prompt-shields-live","categories":[]}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":15,"occurred_at":"2026-12-27T20:15:46.466690+00:00","data":{"tool":"search_policies","server":"library-policy-mcp","stage":"policy_read","ok":true,"latency_ms":404.66,"arguments":{"query":"library fine waiver maximum amount","top_k":4,"effective_on":"2026-12-27","doc_types":null}}}
+
+event: safety.screened
+data: {"event":"safety.screened","run_id":"run-c33dee1334fd","sequence":16,"occurred_at":"2026-12-27T20:15:46.606208+00:00","data":{"stage":"retrieved_policy","allowed":true,"provider":"azure-ai-content-safety-prompt-shields-live","categories":[]}}
+
+event: recommendation.ready
+data: {"event":"recommendation.ready","run_id":"run-c33dee1334fd","sequence":17,"occurred_at":"2026-12-27T20:15:48.900307+00:00","data":{"eligible":true,"decision":"recommend_waiver","reason_code":"ASSESSMENT_ON_CLOSURE_DAY","reason":"Fine was assessed on a library closure day due to a winter storm.","proposed_amount":12.0,"risk_flags":[],"missing_information":[],"rationale":"The fine of $12.00 was assessed on 2026-12-15, a date when the library was closed due to a winter storm. According to policy FIN-WAIVER-2026 section 3.1, fines assessed during closure or service-disruption days may be waived. The fine is open, for overdue items, with no non-waivable reasons present. The outstanding amount is $12.00, which is under the $25.00 threshold for routine supervisor approval. All required evidence (fine, loan, library hours, policy citations) is complete.","citations":[{"document_id":"FIN-WAIVER-2026","section":"3.1","title":"Fine Waiver and Appeals Policy","section_title":"Eligible reasons for a waiver","effective_date":"2026-01-15","citation_reference":"FIN-WAIVER-2026#3.1"}]}}
+
+event: citation.validated
+data: {"event":"citation.validated","run_id":"run-c33dee1334fd","sequence":18,"occurred_at":"2026-12-27T20:15:48.900355+00:00","data":{"count":1,"citations":[{"document_id":"FIN-WAIVER-2026","section":"3.1","title":"Fine Waiver and Appeals Policy","section_title":"Eligible reasons for a waiver","effective_date":"2026-01-15","citation_reference":"FIN-WAIVER-2026#3.1"}],"validator":"retrieved-current-hits+committed-corpus"}}
+
+event: tool.called
+data: {"event":"tool.called","run_id":"run-c33dee1334fd","sequence":19,"occurred_at":"2026-12-27T20:15:49.659186+00:00","data":{"tool":"create_waiver_draft","server":"library-ops-mcp","stage":"waiver_draft","ok":true,"latency_ms":758.73,"arguments":{"fine_id":"F-1042","requested_amount":12.0,"reason_code":"ASSESSMENT_ON_CLOSURE_DAY","citation_count":1,"evidence_chars":685}}}
+
+event: draft.created
+data: {"event":"draft.created","run_id":"run-c33dee1334fd","sequence":20,"occurred_at":"2026-12-27T20:15:49.659287+00:00","data":{"waiver_id":"W-587801D7CD","approval_id":"A-95474A2F38","fine_id":"F-1042","requested_amount":12.0,"status":"PendingApproval","draft_only":true,"balance_changed":false}}
+
+event: approval.required
+data: {"event":"approval.required","run_id":"run-c33dee1334fd","sequence":21,"occurred_at":"2026-12-27T20:15:49.681318+00:00","data":{"waiver_id":"W-587801D7CD","approval_id":"A-95474A2F38","fine_id":"F-1042","requested_amount":12.0,"status":"PendingApproval","reason_code":"ASSESSMENT_ON_CLOSURE_DAY","risk_flags":[],"citations":[{"document_id":"FIN-WAIVER-2026","section":"3.1","title":"Fine Waiver and Appeals Policy","section_title":"Eligible reasons for a waiver","effective_date":"2026-01-15","citation_reference":"FIN-WAIVER-2026#3.1"}],"message":"Supervisor approval is required before execution. The fine balance has not changed.","tools_used":[{"server":"library-ops-mcp","stage":"waiver_read","tool":"get_fine"},{"server":"library-ops-mcp","stage":"waiver_read","tool":"get_loan"},{"server":"library-ops-mcp","stage":"waiver_read","tool":"get_member_summary"},{"server":"library-ops-mcp","stage":"waiver_read","tool":"get_library_hours"},{"server":"library-policy-mcp","stage":"policy_read","tool":"search_policies"},{"server":"library-policy-mcp","stage":"policy_read","tool":"search_policies"},{"server":"library-policy-mcp","stage":"policy_read","tool":"search_policies"},{"server":"library-policy-mcp","stage":"policy_read","tool":"search_policies"},{"server":"library-ops-mcp","stage":"waiver_draft","tool":"create_waiver_draft"}]}}
+

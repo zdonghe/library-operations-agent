@@ -1,44 +1,47 @@
 # Cost
 
-No Azure resources were created during this build because Azure authentication is blocked (`docs/preflight.md`). Measured Azure cost is therefore **$0** and no Azure invoice was produced. The local evidence run used only workstation CPU/disk.
+## Out-of-pocket spend: none
 
-## Measured local usage
+Live validation ran Dec 27, 2026 on an **Azure for Students** subscription with:
 
-| Observable | Value | Source |
-|---|---|---|
-| Azure spend | CA$0 / USD 0 (no resources provisioned) | no Azure subscription resources exist |
-| Local stack | 5 Docker containers on workstation during evidence runs | `docs/evidence/m4-playwright-e2e.log`, `m5-full-stack-pytest.log` |
-| Offline golden run | 88 tasks, local in-process latency p50/p95 recorded in `docs/evidence/m6-offline-eval.json` | local CPU only |
-| Model/embedding API calls | 0 in offline mode (scripted/hashing emulators) | mode labels in evidence |
-| Azure OpenAI / Foundry tokens | 0 | offline mode |
+- `quotaId: AzureForStudents_2018-01-01`
+- `spendingLimit: On`
+- no credit card or payment method added
+- no pay-as-you-go upgrade
 
-## Azure retail-estimate assumptions (NOT measured)
+Usage draws from the prepaid student credit only. Out-of-pocket charges cannot be billed on this subscription configuration. The resource group was torn down with `azd down --purge --force` after evidence capture; `docs/evidence/m5-teardown.json` confirms the resource group is absent, 0 matching resources remain, and 0 deleted Cognitive Services accounts remain.
 
-The following are planning assumptions only, to be replaced by actual `az consumption usage list` / Cost Management exports after `azd provision`. Prices were not queried because `az` is not authenticated. Treat any number here as a rough order of magnitude, not a quote.
+## Live environment resources
 
-| Resource | Configuration in `infra/main.bicep` | Cost driver | Order-of-magnitude idle/demo assumption |
-|---|---|---|---|
-| Foundry / Azure OpenAI | `AIServices` S0, `gpt-5-mini`-class chat deployment (10 capacity), `text-embedding-3-small` (10 capacity); DataZoneStandard chat SKU | per 1M input/output tokens and embedding tokens | a few dollars per demo day if chat/embedding calls are small; confirm model availability/pricing in region |
-| Azure AI Search | free tier preferred, 1 replica/partition, semantic ranker `free` | free tier (limited); Basic tier if free lacks semantic/vector features in region | $0 if free tier works; otherwise Basic tier monthly fee applies |
-| Azure AI Content Safety | S0, Prompt Shields calls per input | per 1K text records | under a dollar for a small eval run |
-| Azure SQL Database | Basic (5 DTU), 1 database | monthly fixed + storage | roughly a few dollars per month |
-| Container Registry | Basic | monthly fixed | roughly $0.17/day |
-| Container Apps | 4 apps, min replicas 0 (agent-api min 1), 0.25-1 vCPU, 0.5-2 GiB | vCPU-second + GiB-second while running | cents to a few dollars per demo hour |
-| Storage Account | Standard LRS, checkpoint blobs (tiny) | per GB/month + operations | cents |
-| Log Analytics + Application Insights | PerGB2018, 30-day retention, telemetry only | per GB ingested | cents for demo volumes |
-| Budget alert | Monthly USD 25 default parameter; only created if `budgetAlertEmails` is supplied | free | configure before provisioning |
+Deployed in `westus3` via Bicep/azd for the validation window:
 
-## Cost-control choices already encoded
+| Resource | Configuration |
+|---|---|
+| Foundry / Azure OpenAI | `AIServices` S0; `GlobalStandard` `gpt-4.1-mini` capacity 100, `text-embedding-3-small` capacity 50; Foundry project + `library-policy-search` connection |
+| Azure AI Search | Free tier, single replica/partition, semantic configuration |
+| Azure AI Content Safety | S0 Prompt Shields calls |
+| Azure SQL Database | Basic (5 DTU), single database; Entra-only admin |
+| Container Registry | Basic; local Docker build/push fallback because ACR Tasks is not permitted on the student offer |
+| Container Apps | 4 apps in standard `ConsumptionOnly` environment; min replicas 0 for web/policy/ops and 1 for agent-api |
+| Storage Account | Standard LRS; checkpoint blobs |
+| Log Analytics + Application Insights | Live OpenTelemetry export verified via Log Analytics query |
+| Budget | `budgetAmountUsd` set to 10; alert email parameter left empty during validation; student spending limit is the actual hard protection |
 
-- Scale-to-zero for `web`, `policy-mcp`, and `ops-service`; `agent-api` minimum 1 to keep SSE/checkpoint UX predictable (cold start tradeoff).
-- Basic/free SKUs for Search, SQL, ACR, Storage, Container Apps; max replicas 1.
-- Single dev resource group; teardown command `azd down --purge --force`.
-- Prompt budgets: max message 4000 chars, max 14 tool calls and 12 model calls per run, bounded token outputs in prompts, top-k <= 8 for policy search, approval expiry 72 h.
+## Measured evidence
 
-## Update procedure after Azure access is granted
+- Live Azure resources were created, exercised, and deleted. Azure cost/usage export was **not measurable through CLI**: `az consumption usage list` returned HTTP 422 for this offer type, which Cost Management does not support.
+- No invoice or out-of-pocket charge is expected under Azure for Students, `spendingLimit: On`, with no payment method.
+- App Insights showed live telemetry during validation (see `docs/evidence/m5-appinsights-live.json` for request/dependency/trace counts).
+- Local evidence runs use workstation CPU/disk only and no cloud spend.
 
-1. `az account set` / `azd provision` with budget alert email configured; record budget id and thresholds.
-2. Run the offline regression + live smoke tests.
-3. Export actual daily costs: `az consumption usage list --start-date ... --end-date ...` and store under `docs/evidence/`.
-4. Run `scripts/eval/run_eval.py --mode live` and record token usage per task from Foundry/OpenAI responses (`docs/evidence/m6-live-eval.json`).
-5. Replace every estimate above with measured values and cite the raw export. Teardown with `azd down --purge --force` and record final cost.
+## Cost controls used
+
+- Student offer with hard spending limit and no payment instrument.
+- Single dev resource group, free Search tier, Basic SQL, Basic ACR, Standard LRS storage, scale-to-zero on web/policy/ops (agent-api min 1 for SSE UX), max replicas 1.
+- Prompt/tool/workflow budgets: max message 4000 chars, max 14 tool calls / 12 model calls per run, bounded outputs, top-k <= 8, approval expiry 72 hours.
+- Teardown immediately after evidence capture. `azd down --purge --force` removes the resource group and purges soft-deleted Cognitive Services/Search resources.
+- If a large teardown command times out, manually purge any remaining soft-deleted Cognitive Services accounts (`az cognitiveservices account list-deleted` / `purge`).
+
+## Historical local estimate
+
+The original local-only build had no Azure resources and therefore measured $0 Azure spend. The `docs/cost.md` estimates from that phase were planning assumptions only and were replaced by the live validation above.

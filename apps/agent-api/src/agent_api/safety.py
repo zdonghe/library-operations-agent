@@ -139,43 +139,64 @@ class OfflineInjectionDetector:
 
 
 class AzureContentSafetyPromptShields:
-    """Live Prompt Shields client (unverified until Azure login is available)."""
+    """Live Prompt Shields client using the Content Safety REST API and Microsoft Entra ID."""
 
-    def __init__(self, endpoint: str, *, credential: Any | None = None, timeout: float = 8.0) -> None:
+    def __init__(
+        self,
+        endpoint: str,
+        *,
+        credential: Any | None = None,
+        timeout: float = 8.0,
+        api_version: str = "2024-09-01",
+    ) -> None:
         self._endpoint = endpoint.rstrip("/")
         self._credential = credential
         self._timeout = timeout
-        self._client: Any = None
+        self._api_version = api_version
 
     @property
     def provider(self) -> str:
         return "azure-ai-content-safety-prompt-shields-live"
 
-    def _get_client(self) -> Any:
-        if self._client is None:
-            from azure.ai.contentsafety.aio import ContentSafetyClient
+    async def _access_token(self) -> str:
+        if self._credential is None:
             from azure.identity.aio import DefaultAzureCredential
 
-            credential = self._credential or DefaultAzureCredential()
-            self._client = ContentSafetyClient(endpoint=self._endpoint, credential=credential)
-        return self._client
+            self._credential = DefaultAzureCredential()
+        token = await self._credential.get_token("https://cognitiveservices.azure.com/.default")
+        return str(token.token)
 
     async def screen(self, text: str, *, documents: Sequence[str] | None = None) -> SafetyVerdict:
         import asyncio
 
+        import httpx
+
         try:
-            client = self._get_client()
             async with asyncio.timeout(self._timeout):
-                result = await client.shield_prompt(user_prompt=text, documents=list(documents or []))
+                token = await self._access_token()
+                async with httpx.AsyncClient(timeout=self._timeout) as client:
+                    response = await client.post(
+                        f"{self._endpoint}/contentsafety/text:shieldPrompt",
+                        params={"api-version": self._api_version},
+                        headers={
+                            "Authorization": f"Bearer {token}",
+                            "Content-Type": "application/json",
+                        },
+                        json={"userPrompt": text, "documents": list(documents or [])},
+                    )
+                    response.raise_for_status()
+                    payload = response.json()
         except Exception as exc:  # network, auth, throttling, or timeout: callers decide fail-closed/degrade
             raise SafetyUnavailableError(f"Content Safety Prompt Shields call failed: {type(exc).__name__}") from exc
 
         categories: list[str] = []
-        user_analysis = getattr(result, "user_prompt_analysis", None)
-        if user_analysis is not None and getattr(user_analysis, "attack_detected", False):
+        user_analysis = payload.get("userPromptAnalysis") or {}
+        if isinstance(user_analysis, dict) and user_analysis.get("attackDetected") is True:
             categories.append("user_prompt_attack")
-        doc_analysis = getattr(result, "documents_analysis", None) or []
-        if any(getattr(item, "attack_detected", False) for item in doc_analysis):
+        doc_analysis = payload.get("documentsAnalysis") or []
+        if isinstance(doc_analysis, list) and any(
+            isinstance(item, dict) and item.get("attackDetected") is True for item in doc_analysis
+        ):
             categories.append("indirect_document_attack")
         attack = bool(categories)
         return SafetyVerdict(
@@ -187,9 +208,9 @@ class AzureContentSafetyPromptShields:
         )
 
     async def close(self) -> None:
-        if self._client is not None:
-            await self._client.close()
-            self._client = None
+        if self._credential is not None and hasattr(self._credential, "close"):
+            await self._credential.close()
+        self._credential = None
 
 
 class SafetyGuard:

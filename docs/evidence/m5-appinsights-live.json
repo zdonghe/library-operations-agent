@@ -1,0 +1,197 @@
+{
+  "generatedAtUtc": "2026-12-27T20:35:14.8574740Z",
+  "workspaceId": "3ee94938-3971-41c2-a46e-ffdc8a595993",
+  "window": "last 60 minutes",
+  "counts": [
+    {
+      "Type": "AppDependencies",
+      "count": 2488
+    },
+    {
+      "Type": "AppRequests",
+      "count": 259
+    },
+    {
+      "Type": "AppTraces",
+      "count": 104996
+    }
+  ],
+  "requestsByRole": [
+    {
+      "AppRoleName": "library-agent-api",
+      "requests": 131,
+      "successes": 123
+    },
+    {
+      "AppRoleName": "loa-7ym66bhgbe6b6-ops",
+      "requests": 94,
+      "successes": 94
+    },
+    {
+      "AppRoleName": "library-policy-mcp",
+      "requests": 34,
+      "successes": 30
+    }
+  ],
+  "recentRequests": [
+    {
+      "TimeGenerated": "2026-12-27T20:34:43.237278Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2285
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:39.762469Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2335
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:36.724379Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 1966
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:33.512239Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2179
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:30.260125Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2184
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:26.925387Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2273
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:23.568867Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2255
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:19.82095Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2315
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:16.502069Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2307
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:34:13.066609Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2388
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:33:41.907039Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 10549
+    },
+    {
+      "TimeGenerated": "2026-12-27T20:33:38.393156Z",
+      "Name": "POST /api/runs",
+      "AppRoleName": "library-agent-api",
+      "Success": true,
+      "ResultCode": "200",
+      "DurationMs": 2405
+    }
+  ],
+  "dependencySummary": [
+    {
+      "Target": "loa7ym66bhgbe6b6.blob.core.windows.net",
+      "count": 524,
+      "failures": 0
+    },
+    {
+      "Target": "loa-7ym66bhgbe6b6-foundry.services.ai.azure.com",
+      "count": 332,
+      "failures": 191
+    },
+    {
+      "Target": "BlobClient.upload_blob",
+      "count": 186,
+      "failures": 0
+    },
+    {
+      "Target": "ContainerClient.create_container",
+      "count": 186,
+      "failures": 186
+    },
+    {
+      "Target": "loa-7ym66bhgbe6b6-safety.cognitiveservices.azure.com",
+      "count": 159,
+      "failures": 0
+    },
+    {
+      "Target": "ContainerClient.download_blob",
+      "count": 147,
+      "failures": 0
+    },
+    {
+      "Target": "loa-7ym66bhgbe6b6-ops.internal.gentlesand-df15a7b2.westus3.azurecontainerapps.io",
+      "count": 135,
+      "failures": 1
+    },
+    {
+      "Target": "fastapi.endpoint",
+      "count": 130,
+      "failures": 0
+    },
+    {
+      "Target": "fastapi.dependencies",
+      "count": 130,
+      "failures": 0
+    },
+    {
+      "Target": "chat gpt-4.1-mini",
+      "count": 106,
+      "failures": 0
+    },
+    {
+      "Target": "invoke_agent library-supervisor",
+      "count": 92,
+      "failures": 0
+    },
+    {
+      "Target": "loa-7ym66bhgbe6b6-policy.internal.gentlesand-df15a7b2.westus3.azurecontainerapps.io",
+      "count": 59,
+      "failures": 2
+    }
+  ],
+  "note": "Queried from Log Analytics workspace via API; telemetry confirms Azure Monitor OpenTelemetry export is live for deployed Container Apps."
+}

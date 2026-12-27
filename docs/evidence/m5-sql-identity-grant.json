@@ -1,0 +1,24 @@
+{
+  "generatedAtUtc": "2026-12-27T19:40:12.9643327Z",
+  "resourceGroup": "rg-library-ops-dev3",
+  "server": "loa-7ym66bhgbe6b6-sql.database.windows.net",
+  "database": "LibraryOps",
+  "identityName": "loa-7ym66bhgbe6b6-id",
+  "entraAdminLogin": "dong.he@mail.utoronto.ca",
+  "temporaryFirewallRuleUsed": true,
+  "roles": [
+    "db_datareader",
+    "db_datawriter",
+    "db_ddladmin"
+  ],
+  "note": "db_ddladmin is for PoC startup migrations; production should split migrations to a deployment identity.",
+  "sqlcmdOutput": [
+    "principal_name                                                                                                                   role_name                                                                                                                       ",
+    "-------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------",
+    "loa-7ym66bhgbe6b6-id                                                                                                             db_datareader                                                                                                                   ",
+    "loa-7ym66bhgbe6b6-id                                                                                                             db_datawriter                                                                                                                   ",
+    "loa-7ym66bhgbe6b6-id                                                                                                             db_ddladmin                                                                                                                     ",
+    "",
+    "(3 rows affected)"
+  ]
+}

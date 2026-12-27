@@ -5,13 +5,13 @@
 | Component | Path | Responsibility | Verified scope |
 |---|---|---|---|
 | Web console | `apps/web` (React 19, TypeScript, Vite, nginx) | Case console with SSE, approval queue, citations, evidence snapshot, tool trace, demo role selector | Full stack via Docker Compose + Playwright E2E, axe |
-| Agent BFF / orchestrator | `apps/agent-api` (FastAPI, Microsoft Agent Framework 1.29.0) | Routing, planning, recommendation, policy Q&A, safety screening, SSE, approval resume, checkpointing, budgets/rate limit | Offline deterministic + full compose stack; live Foundry/Content Safety paths authored, unverified |
-| Policy MCP server | `apps/policy-mcp` (Python MCP SDK 2.4.1) | Read-only `search_policies` and `get_policy_section`; local emulator or Azure AI Search adapter | Real MCP Streamable HTTP locally; Azure mode unverified |
-| Ops service | `apps/ops-service` (C#/.NET 10, EF Core 10) | Domain aggregates/invariants, REST API (RFC 7807), MCP server (8 tools), Azure SQL/SQL Server persistence, migrations, seeding | Unit + Testcontainers integration + compose/REST/MCP tests |
-| Shared retrieval library | `libs/library-ops-common` | Corpus loader/validator, BM25, hashing embedder emulator, local index, Azure AI Search adapter, metrics | Local adapters tested; Azure adapter unverified |
+| Agent BFF / orchestrator | `apps/agent-api` (FastAPI, Microsoft Agent Framework 1.29.0) | Routing, planning, recommendation, policy Q&A, safety screening, SSE, approval resume, checkpointing, budgets/rate limit | Offline deterministic + full compose stack; live-verified Dec 27, 2026 with Foundry Agent Service, gpt-4.1-mini, and Prompt Shields |
+| Policy MCP server | `apps/policy-mcp` (Python MCP SDK 2.4.1) | Read-only `search_policies` and `get_policy_section`; local emulator or Azure AI Search adapter | Real MCP Streamable HTTP locally; live-verified against Azure AI Search hybrid+semantic |
+| Ops service | `apps/ops-service` (C#/.NET 10, EF Core 10) | Domain aggregates/invariants, REST API (RFC 7807), MCP server (8 tools), Azure SQL/SQL Server persistence, migrations, seeding | Unit + Testcontainers integration + compose/REST/MCP tests; live-verified on Azure SQL |
+| Shared retrieval library | `libs/library-ops-common` | Corpus loader/validator, BM25, hashing embedder emulator, local index, Azure AI Search adapter, metrics | Local adapters tested; Azure Search + embedding adapters live-verified |
 | Data | `data/policies`, `data/seed`, `data/eval` | Synthetic policies (78 current sections), seed members/loans/fines/hours, labeled retrieval queries, 88 golden tasks | Committed synthetic data |
-| Infrastructure | `infra/main.bicep`, `azure.yaml`, `scripts/azure/` | Low-cost Azure topology, RBAC, managed identity, budget | Bicep build + lint offline; deployment unverified |
-| CI/CD | `.github/workflows/` | CI (dotnet/python/web/e2e/security/codeql), OIDC deploy, live-eval gate, scheduled security | Authored; first GitHub run pending push |
+| Infrastructure | `infra/main.bicep`, `azure.yaml`, `scripts/azure/` | Low-cost Azure topology, RBAC, managed identity, budget | Bicep build + lint; live-provisioned/deployed/torn down in `westus3` (`m5-live-deployment.json`) |
+| CI/CD | `.github/workflows/` | CI (dotnet/python/web/e2e/security/codeql), OIDC deploy, live-eval gate, scheduled security | CI/security green; OIDC deploy/live-eval workflows authored, not executed |
 
 ## 2. Trust boundaries and data flow
 
@@ -24,7 +24,7 @@
 7. **Approval:** `POST /api/approvals/{waiverId}/approve|reject` requires the Supervisor demo role. Approve calls .NET REST approve; .NET enforces pending state, non-expired approval (72 h), and segregation of duties (creator cannot approve). Checkpoint is saved as `approved_pending_execution` before execute. BFF then calls `execute_waiver` (ops MCP, stage `waiver_execute`) with waiver id, approval id, and stored idempotency key. .NET re-validates approved status, matching ids, expiry, and idempotency, then atomically reduces fine balance, records execution, and appends audit events. Duplicate approvals return the recorded result with `replayed: true` and no new events/execution.
 8. Reject requires a non-blank comment, transitions to terminal Rejected, never executes, and leaves the fine unchanged.
 9. Expiry: pending approval past 72 h becomes Expired on decision/execution attempt; approved-but-unexpired check at execution; expired approval cannot execute; a new draft can be created after an expired/rejected request.
-10. Checkpoints: offline JSON files in a Docker volume; live design uses Azure Blob Storage via managed identity (unverified). Restart-resume is verified against the real BFF container restart (`docs/evidence/m5-restart-resume.json`).
+10. Checkpoints: offline JSON files in a Docker volume; live deployment uses Azure Blob Storage via managed identity (container provisioned, live Blob restart-resume not tested). Restart-resume is verified against the real BFF container restart (`docs/evidence/m5-restart-resume.json`).
 
 ## 3. Sequence: fine waiver approve
 
@@ -80,7 +80,7 @@ sequenceDiagram
 ## 5. Observability design
 
 - Offline: structured JSON logs (event names, counts, latencies), OpenTelemetry tracer spans in policy search and workflow helpers; SSE events provide per-step latency for tool calls.
-- Live (wired, live export unverified): every container receives `APPLICATIONINSIGHTS_CONNECTION_STRING` from Bicep. `agent-api` and `policy-mcp` call `configure_observability(...)` -> `azure.monitor.opentelemetry.configure_azure_monitor` when the variable is set, and `ops-service` calls `AddOpenTelemetry().UseAzureMonitor(...)` only when configured (no exporter in local/offline runs). Configuration gating/failure handling is unit-tested (Python) and the .NET app compiles/starts without the variable; correlation id propagates from browser through BFF to .NET `X-Correlation-Id` and audit records. **Gap:** actual trace arrival in Application Insights is unverified until Azure deployment.
+- Live (verified Dec 27, 2026): every container receives `APPLICATIONINSIGHTS_CONNECTION_STRING` from Bicep. `agent-api` and `policy-mcp` call `configure_observability(...)` -> `azure.monitor.opentelemetry.configure_azure_monitor` when the variable is set, and `ops-service` calls `AddOpenTelemetry().UseAzureMonitor(...)` only when configured (no exporter in local/offline runs). Live Log Analytics query confirmed telemetry from all three roles (259 AppRequests, 2,488 AppDependencies, 104,996 AppTraces in a 60-minute snapshot; `docs/evidence/m5-appinsights-live.json`); no dashboards/alerts were created. Correlation id propagates from browser through BFF to .NET `X-Correlation-Id` and audit records.
 
 ## 6. Design decisions
 

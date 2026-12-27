@@ -11,7 +11,7 @@ Use Microsoft Agent Framework (`agent-framework-core` 1.29.0 Python) as the prim
 
 ## Consequences
 - Honest, verified Agent Framework usage in offline CI and full compose stack.
-- Live FoundryChatClient path is unverified until Azure login (agent creation/model calls may need API adjustments).
+- Live FoundryChatClient path was verified Dec 27, 2026 with `gpt-4.1-mini` for supervisor routing, waiver planning, and recommendation; env torn down after evidence capture.
 - No hands-on Semantic Kernel evidence; interview answers must explain the relationship accurately.
 
 ## Alternatives considered

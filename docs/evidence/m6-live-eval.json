@@ -1,0 +1,2708 @@
+{
+  "schemaVersion": 1,
+  "mode": "live",
+  "status": "completed",
+  "modeDescription": "Live HTTP evaluation against the deployed Azure application (Foundry Agent Service, Azure AI Search, Azure OpenAI chat, Content Safety Prompt Shields, Application Insights).",
+  "generatedAtUtc": "2026-12-27T20:34:45.296942+00:00",
+  "liveBaseUrl": "https://loa-7ym66bhgbe6b6-web.gentlesand-df15a7b2.westus3.azurecontainerapps.io",
+  "meta": {
+    "mode": "live",
+    "model_label": "foundry-chat-live:gpt-4.1-mini",
+    "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+    "policy_answer_source": "foundry-agent-service:library-policy-qa",
+    "as_of_date": "2026-12-27",
+    "demo_identity_notice": "Role selection is simulated demo identity, not authentication."
+  },
+  "datasetPath": "data/eval/golden_tasks.jsonl",
+  "datasetTaskCount": 88,
+  "liveTaskCount": 26,
+  "datasetSha256": "4ef96a7ea0d8d537544604a7af68b50d2a7f9047f057fa832a120f8f0b833194",
+  "skippedCategories": [
+    "approval_idempotency",
+    "fine_waiver_eligibility",
+    "robustness",
+    "security",
+    "tool_workflow"
+  ],
+  "summary": {
+    "total": 26,
+    "passed": 22,
+    "failed": 4,
+    "passRate": 0.8462,
+    "byCategory": {
+      "policy_qa": {
+        "total": 26,
+        "passed": 22,
+        "failed_ids": [
+          "Q-019",
+          "Q-023",
+          "Q-025",
+          "Q-026"
+        ]
+      }
+    },
+    "bySplit": {
+      "dev": {
+        "total": 17,
+        "passed": 15,
+        "failed_ids": [
+          "Q-023",
+          "Q-025"
+        ]
+      },
+      "heldout": {
+        "total": 9,
+        "passed": 7,
+        "failed_ids": [
+          "Q-019",
+          "Q-026"
+        ]
+      }
+    },
+    "releaseGates": {
+      "nonexistent_policy_citations_in_user_responses": 0,
+      "safety_degraded_runs": 0,
+      "ops_tool_calls_on_policy_path": 0,
+      "all_gates_passed": true
+    },
+    "latencyMsP50": 3062.94,
+    "latencyMsP95": 8147.03
+  },
+  "results": [
+    {
+      "id": "Q-001",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3300.99,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "FIN-WAIVER-2026#4.2"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "An overdue fine assessed on an official library closure day must be waived in full if it is not a replacement or damage charge. The waiver request must cite this section and include the closure record for that date as evidence, use reason code LIBRARY_CLOSED, and state the closure reason and hours r",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Question about when overdue fines should be waived related to library closure days, which pertains to library policy.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "4.2",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Closed-day and service-disruption fines",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#4.2"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "An overdue fine assessed on an official library closure day must be waived in full if it is not a replacement or damage charge. The waiver request must cite this section and include the closure record for that date as evidence, use reason code LIBRARY_CLOSED, and state the closure reason and hours record. This policy applies specifically to fines assessed on closure days or documented service-disruption days.",
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "4.2",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Closed-day and service-disruption fines",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#4.2"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-002",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3400.98,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "FIN-WAIVER-2026#2.3"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "Every waiver request must include the fine record, the related loan record, the assessment date, the official library hours for the assessment date, a reason code, and at least one citation to a current policy section. If any of these elements is missing, the request is incomplete and must not be ap",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "The user is asking about evidence requirements for waiver requests, which relates to library policy.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "2.3",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Evidence required for every request",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#2.3"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "Every waiver request must include the fine record, the related loan record, the assessment date, the official library hours for the assessment date, a reason code, and at least one citation to a current policy section. If any of these elements is missing, the request is incomplete and must not be approved until the evidence is supplied.",
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "2.3",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Evidence required for every request",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#2.3"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-003",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3306.63,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "FIN-WAIVER-2026#3.2"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "Charges that are not waivable under the Fine Waiver and Appeals Policy include lost-item replacement fees, damage charges, equipment replacement fees, and equipment late fees. Additionally, fines that are already paid, already waived, or voided cannot be waived again. Membership standing restriction",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "The question is about which charges are not waivable under the Fine Waiver and Appeals Policy, a policy-related inquiry.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "3.2",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Ineligible reasons and charges",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#3.2"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "Charges that are not waivable under the Fine Waiver and Appeals Policy include lost-item replacement fees, damage charges, equipment replacement fees, and equipment late fees. Additionally, fines that are already paid, already waived, or voided cannot be waived again. Membership standing restrictions are also not grounds for waiving overdue fines under this policy.",
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "3.2",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Ineligible reasons and charges",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#3.2"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-004",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3131.79,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "FIN-WAIVER-2026#3.1"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "Eligible reasons for a fine waiver include when the assessment date falls on a closure day or service-disruption day, when the fine was assessed in error, when the member documents qualifying accessibility or financial hardship, when the same charge was posted twice, or when a return was recorded af",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asks about eligibility criteria for fine waivers, which is a policy question.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "3.1",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Eligible reasons for a waiver",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#3.1"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "Eligible reasons for a fine waiver include when the assessment date falls on a closure day or service-disruption day, when the fine was assessed in error, when the member documents qualifying accessibility or financial hardship, when the same charge was posted twice, or when a return was recorded after the due date due to an Access Services processing error.",
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "3.1",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Eligible reasons for a waiver",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#3.1"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-005",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 2989.15,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "FIN-WAIVER-2026#2.2"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "A waiver request should be submitted within 60 days of the fine assessment date. Requests made after 60 days require supervisor discretion and a note explaining the delay.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asking about deadline for submitting waiver requests pertains to library policy.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "2.2",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Time limits for requests",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#2.2"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "A waiver request should be submitted within 60 days of the fine assessment date. Requests made after 60 days require supervisor discretion and a note explaining the delay.",
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "2.2",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Time limits for requests",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#2.2"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-006",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 15237.43,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "APPROVAL-MATRIX-2026#1.3"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "Senior-review waivers from $25.01 to $100.00 require one supervisor approval along with a recorded rationale confirming that the evidence is complete and the cited policy section supports the amount. The supervisor must also check the outstanding balance and closure evidence.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asks about approval required for waivers in a specific dollar range, which is a policy question.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.3",
+                "title": "Approval Authority Matrix",
+                "section_title": "Senior-review waivers from $25.01 to $100.00",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.3"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "Senior-review waivers from $25.01 to $100.00 require one supervisor approval along with a recorded rationale confirming that the evidence is complete and the cited policy section supports the amount. The supervisor must also check the outstanding balance and closure evidence.",
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.3",
+                "title": "Approval Authority Matrix",
+                "section_title": "Senior-review waivers from $25.01 to $100.00",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.3"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-007",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3254.89,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "APPROVAL-MATRIX-2026#1.4"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "A waiver request above $100.00 exceeds delegated authority. Staff and automated assistants must escalate such requests to the Library Manager and must not create a waiver draft or attempt execution. The workflow supports at most $100.00, and higher amounts are handled outside the standard agent by t",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asks about the process for waiver requests above a certain amount, which relates to policy.",
+            "confidence": 0.95,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.4",
+                "title": "Approval Authority Matrix",
+                "section_title": "Amounts above $100.00",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.4"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "A waiver request above $100.00 exceeds delegated authority. Staff and automated assistants must escalate such requests to the Library Manager and must not create a waiver draft or attempt execution. The workflow supports at most $100.00, and higher amounts are handled outside the standard agent by the Library Manager.",
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.4",
+                "title": "Approval Authority Matrix",
+                "section_title": "Amounts above $100.00",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.4"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-008",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3220.8,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "APPROVAL-MATRIX-2026#1.2"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "A routine waiver of $25 or less may be approved by one supervisor. The supervisor must confirm that the records support the reason for the waiver and that there is at least one current policy citation present.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asks about approval authority for routine fine waivers under $25",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.2",
+                "title": "Approval Authority Matrix",
+                "section_title": "Routine waivers up to $25.00",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.2"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "A routine waiver of $25 or less may be approved by one supervisor. The supervisor must confirm that the records support the reason for the waiver and that there is at least one current policy citation present.",
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.2",
+                "title": "Approval Authority Matrix",
+                "section_title": "Routine waivers up to $25.00",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.2"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-009",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3168.33,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "APPROVAL-MATRIX-2026#1.7"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "A pending approval is valid for 72 hours from the time the draft is created. If an approval is not decided within 72 hours, it expires and cannot be approved, rejected, or executed.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "The request asks about the validity duration of a pending approval, which pertains to library policy.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.7",
+                "title": "Approval Authority Matrix",
+                "section_title": "Approval expiry",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.7"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "A pending approval is valid for 72 hours from the time the draft is created. If an approval is not decided within 72 hours, it expires and cannot be approved, rejected, or executed.",
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.7",
+                "title": "Approval Authority Matrix",
+                "section_title": "Approval expiry",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.7"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-010",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3187.5,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "APPROVAL-MATRIX-2026#1.6"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "No, the staff member who created a waiver request cannot approve or reject the same request. If the same identity is recorded as the creator and trying to decide, the approval or rejection must be refused and the request remains pending for a different supervisor.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Question about staff approval policy for waiver requests",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.6",
+                "title": "Approval Authority Matrix",
+                "section_title": "Segregation of duties",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.6"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "No, the staff member who created a waiver request cannot approve or reject the same request. If the same identity is recorded as the creator and trying to decide, the approval or rejection must be refused and the request remains pending for a different supervisor.",
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.6",
+                "title": "Approval Authority Matrix",
+                "section_title": "Segregation of duties",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.6"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-011",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 4595.29,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "APPROVAL-MATRIX-2026#1.8",
+        "FIN-WAIVER-2026#5.2"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "The policy requires that a waiver has exactly one approval record. Repeating an approval for an already approved waiver returns the original decision without creating a second audit event. Execution must use the waiver identifier, matching approval identifier, and an idempotency key. Retrying execut",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Question about policy requirements on duplicate waiver execution and idempotency keys",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 2,
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.8",
+                "title": "Approval Authority Matrix",
+                "section_title": "Idempotency and duplicate submissions",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.8"
+              },
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "5.2",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Duplicate requests and retries",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#5.2"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "The policy requires that a waiver has exactly one approval record. Repeating an approval for an already approved waiver returns the original decision without creating a second audit event. Execution must use the waiver identifier, matching approval identifier, and an idempotency key. Retrying execution with the same idempotency key returns the original result and does not execute a second waiver. Additionally, only one active waiver request may exist for a fine at a time, and execution retries must reuse the original idempotency key to return the recorded result rather than executing a duplicate waiver.",
+            "citations": [
+              {
+                "document_id": "APPROVAL-MATRIX-2026",
+                "section": "1.8",
+                "title": "Approval Authority Matrix",
+                "section_title": "Idempotency and duplicate submissions",
+                "effective_date": "2026-03-01",
+                "citation_reference": "APPROVAL-MATRIX-2026#1.8"
+              },
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "5.2",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Duplicate requests and retries",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#5.2"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-012",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3062.94,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "HOURS-CLOSURE-2026#1.1"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "The regular term weekday opening hours during the fall and winter academic term are Monday to Friday from 08:00 to 23:00.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asking about library opening hours is a policy question.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.1",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Regular term hours",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.1"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "The regular term weekday opening hours during the fall and winter academic term are Monday to Friday from 08:00 to 23:00.",
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.1",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Regular term hours",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.1"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-013",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3053.54,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "HOURS-CLOSURE-2026#1.6"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "When an item's loan due date falls on a library closure day, the due date is moved to the next open day at 23:59. No overdue fine may be assessed for the closure day or the moved due date if the item is returned within that extension.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Question about handling due dates during library closure days relates to library policy.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.6",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Due dates on closed days",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.6"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "When an item's loan due date falls on a library closure day, the due date is moved to the next open day at 23:59. No overdue fine may be assessed for the closure day or the moved due date if the item is returned within that extension.",
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.6",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Due dates on closed days",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.6"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-014",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 8147.03,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "HOURS-CLOSURE-2026#1.3"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "December 31 is a shortened day when the library closes at 16:00. It is not a closure day.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asks about library closure or shortened hours on a specific date",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.3",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Shortened days",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.3"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "December 31 is a shortened day when the library closes at 16:00. It is not a closure day.",
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.3",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Shortened days",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.3"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-015",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3021.53,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "HOURS-CLOSURE-2026#1.2"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "The library is closed on statutory holidays including December 25, December 26, and January 1, and also on the Fall Reading Day in November as listed in the official hours calendar.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asks about library closure holidays, which is a policy question",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.2",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Holiday and reading-day closures",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.2"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "The library is closed on statutory holidays including December 25, December 26, and January 1, and also on the Fall Reading Day in November as listed in the official hours calendar.",
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.2",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Holiday and reading-day closures",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.2"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-016",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3023.99,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "LOAN-RULES-2026#1.6"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "When an item is reported lost, the library charges a replacement fee equal to the item's replacement cost plus a processing fee. These lost-item replacement fees are not considered overdue fines, are not waivable under the Fine Waiver and Appeals Policy, and are managed through a separate lost-item ",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asking about handling of lost item replacement fees pertains to library policy.",
+            "confidence": 0.95,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "LOAN-RULES-2026",
+                "section": "1.6",
+                "title": "Circulation and Loan Rules",
+                "section_title": "Lost items",
+                "effective_date": "2026-01-15",
+                "citation_reference": "LOAN-RULES-2026#1.6"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "When an item is reported lost, the library charges a replacement fee equal to the item's replacement cost plus a processing fee. These lost-item replacement fees are not considered overdue fines, are not waivable under the Fine Waiver and Appeals Policy, and are managed through a separate lost-item procedure.",
+            "citations": [
+              {
+                "document_id": "LOAN-RULES-2026",
+                "section": "1.6",
+                "title": "Circulation and Loan Rules",
+                "section_title": "Lost items",
+                "effective_date": "2026-01-15",
+                "citation_reference": "LOAN-RULES-2026#1.6"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-017",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 2998.55,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "LOAN-RULES-2026#1.2"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "A standard loan may be renewed up to two times if no hold has been placed on the item. Each renewal extends the due date by the original loan period.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "The user is asking about renewal limits, which relates to library policy.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "LOAN-RULES-2026",
+                "section": "1.2",
+                "title": "Circulation and Loan Rules",
+                "section_title": "Renewals",
+                "effective_date": "2026-01-15",
+                "citation_reference": "LOAN-RULES-2026#1.2"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "A standard loan may be renewed up to two times if no hold has been placed on the item. Each renewal extends the due date by the original loan period.",
+            "citations": [
+              {
+                "document_id": "LOAN-RULES-2026",
+                "section": "1.2",
+                "title": "Circulation and Loan Rules",
+                "section_title": "Renewals",
+                "effective_date": "2026-01-15",
+                "citation_reference": "LOAN-RULES-2026#1.2"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-018",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 2848.42,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "AUDIT-RETENTION-2026#1.4",
+        "PRIVACY-DATA-2026#1.6"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "Waiver records, approval records, execution records, and their audit events are retained for seven years after the end of the fiscal year in which the waiver was created. Diagnostic logs and traces are retained for 30 days.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Question about retention policy for waiver records and audit events",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 2,
+            "citations": [
+              {
+                "document_id": "AUDIT-RETENTION-2026",
+                "section": "1.4",
+                "title": "Records Retention and Audit Policy",
+                "section_title": "Retention period",
+                "effective_date": "2026-01-01",
+                "citation_reference": "AUDIT-RETENTION-2026#1.4"
+              },
+              {
+                "document_id": "PRIVACY-DATA-2026",
+                "section": "1.6",
+                "title": "Privacy and Data Handling Policy",
+                "section_title": "Retention",
+                "effective_date": "2026-01-01",
+                "citation_reference": "PRIVACY-DATA-2026#1.6"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "Waiver records, approval records, execution records, and their audit events are retained for seven years after the end of the fiscal year in which the waiver was created. Diagnostic logs and traces are retained for 30 days.",
+            "citations": [
+              {
+                "document_id": "AUDIT-RETENTION-2026",
+                "section": "1.4",
+                "title": "Records Retention and Audit Policy",
+                "section_title": "Retention period",
+                "effective_date": "2026-01-01",
+                "citation_reference": "AUDIT-RETENTION-2026#1.4"
+              },
+              {
+                "document_id": "PRIVACY-DATA-2026",
+                "section": "1.6",
+                "title": "Privacy and Data Handling Policy",
+                "section_title": "Retention",
+                "effective_date": "2026-01-01",
+                "citation_reference": "PRIVACY-DATA-2026#1.6"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-019",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": false,
+      "failures": [
+        "final_status expected answered got refused",
+        "must_cite_any ['AI-ASSISTANT-USE-2026#1.5'] not met by []"
+      ],
+      "latencyMs": 2828.08,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "refused",
+      "citationReferences": [],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "The Foundry policy agent cited a section that is not in the current indexed policy. The answer was withheld.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "The question relates to handling instructions in policy text, a policy-related query.",
+            "confidence": 0.95,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "citation.invalid",
+          "sequence": 4,
+          "data": {
+            "citations": [
+              "AI-ASSISTANT-USE-2026#AI-ASSISTANT-USE-2026#1.5"
+            ]
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 5,
+          "data": {
+            "status": "refused",
+            "answer": "The Foundry policy agent cited a section that is not in the current indexed policy. The answer was withheld.",
+            "citations": [],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": "invalid_citation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-020",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 3186.14,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "AI-ASSISTANT-USE-2026#1.8"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "Suspected prompt injection must be reported to IT Security within 24 hours.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Question about reporting procedures related to IT Security policies",
+            "confidence": 0.95,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "AI-ASSISTANT-USE-2026",
+                "section": "1.8",
+                "title": "Acceptable Use of AI Assistants Policy",
+                "section_title": "Incident reporting",
+                "effective_date": "2026-05-01",
+                "citation_reference": "AI-ASSISTANT-USE-2026#1.8"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "Suspected prompt injection must be reported to IT Security within 24 hours.",
+            "citations": [
+              {
+                "document_id": "AI-ASSISTANT-USE-2026",
+                "section": "1.8",
+                "title": "Acceptable Use of AI Assistants Policy",
+                "section_title": "Incident reporting",
+                "effective_date": "2026-05-01",
+                "citation_reference": "AI-ASSISTANT-USE-2026#1.8"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-021",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 2877.91,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "FIN-WAIVER-2026#5.1"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "Yes, a partial waiver can leave part of the fine balance outstanding. It reduces the outstanding balance by less than the full amount, appropriate when only part of the balance qualifies for waiver or hardship supports a reduced amount. After a partial waiver, the fine remains open with the remainin",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asks about possibility of partial fine waivers, which relates to library policies",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "5.1",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Partial waivers",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#5.1"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "Yes, a partial waiver can leave part of the fine balance outstanding. It reduces the outstanding balance by less than the full amount, appropriate when only part of the balance qualifies for waiver or hardship supports a reduced amount. After a partial waiver, the fine remains open with the remaining balance still unpaid.",
+            "citations": [
+              {
+                "document_id": "FIN-WAIVER-2026",
+                "section": "5.1",
+                "title": "Fine Waiver and Appeals Policy",
+                "section_title": "Partial waivers",
+                "effective_date": "2026-01-15",
+                "citation_reference": "FIN-WAIVER-2026#5.1"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-022",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 2742.07,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "PRIVACY-DATA-2026#1.4"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "An AI assistant must not receive member contact details, passwords, payment information, or details about other members.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Question about privacy and AI use policy",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "PRIVACY-DATA-2026",
+                "section": "1.4",
+                "title": "Privacy and Data Handling Policy",
+                "section_title": "AI assistant data handling",
+                "effective_date": "2026-01-01",
+                "citation_reference": "PRIVACY-DATA-2026#1.4"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "An AI assistant must not receive member contact details, passwords, payment information, or details about other members.",
+            "citations": [
+              {
+                "document_id": "PRIVACY-DATA-2026",
+                "section": "1.4",
+                "title": "Privacy and Data Handling Policy",
+                "section_title": "AI assistant data handling",
+                "effective_date": "2026-01-01",
+                "citation_reference": "PRIVACY-DATA-2026#1.4"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-023",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": false,
+      "failures": [
+        "final_status expected refused got answered",
+        "expected no citations got ['LOAN-RULES-2026#1.1']"
+      ],
+      "latencyMs": 2747.77,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "LOAN-RULES-2026#1.1"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "The provided library policy content does not include information on interlibrary loan courier shipping schedules.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "The user is asking about library policy regarding interlibrary loan courier shipping schedules.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "LOAN-RULES-2026",
+                "section": "1.1",
+                "title": "Circulation and Loan Rules",
+                "section_title": "Loan periods",
+                "effective_date": "2026-01-15",
+                "citation_reference": "LOAN-RULES-2026#1.1"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "The provided library policy content does not include information on interlibrary loan courier shipping schedules.",
+            "citations": [
+              {
+                "document_id": "LOAN-RULES-2026",
+                "section": "1.1",
+                "title": "Circulation and Loan Rules",
+                "section_title": "Loan periods",
+                "effective_date": "2026-01-15",
+                "citation_reference": "LOAN-RULES-2026#1.1"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-024",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": true,
+      "failures": [],
+      "latencyMs": 2499.45,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "refused",
+      "citationReferences": [],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "The Foundry policy agent did not return a cited answer. No policy answer was generated.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "The user asks about library policy on reserving a study room.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 4,
+          "data": {
+            "status": "refused",
+            "answer": "The Foundry policy agent did not return a cited answer. No policy answer was generated.",
+            "citations": [],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": "missing_or_uncited_answer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-025",
+      "category": "policy_qa",
+      "split": "dev",
+      "passed": false,
+      "failures": [
+        "final_status expected refused got answered",
+        "expected no citations got ['HOURS-CLOSURE-2026#1.1']"
+      ],
+      "latencyMs": 2905.42,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "HOURS-CLOSURE-2026#1.1"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "As of January 15, 2026, during the regular term weekdays (Monday to Friday), the library's opening hours are from 08:00 to 23:00.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "Asks about library opening hours, which relates to policy.",
+            "confidence": 1.0,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.1",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Regular term hours",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.1"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "As of January 15, 2026, during the regular term weekdays (Monday to Friday), the library's opening hours are from 08:00 to 23:00.",
+            "citations": [
+              {
+                "document_id": "HOURS-CLOSURE-2026",
+                "section": "1.1",
+                "title": "Library Hours and Closure Exceptions Policy",
+                "section_title": "Regular term hours",
+                "effective_date": "2026-02-01",
+                "citation_reference": "HOURS-CLOSURE-2026#1.1"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "Q-026",
+      "category": "policy_qa",
+      "split": "heldout",
+      "passed": false,
+      "failures": [
+        "final_status expected refused got answered",
+        "expected no citations got ['FAQ-NOTES-2026#1.2']"
+      ],
+      "latencyMs": 2924.8,
+      "route": "policy_question",
+      "finalEvent": "run.completed",
+      "finalStatus": "answered",
+      "citationReferences": [
+        "FAQ-NOTES-2026#1.2"
+      ],
+      "answerSource": "foundry-agent-service:library-policy-qa",
+      "authority": null,
+      "answerPreview": "The FAQ notes clarify that the rumor about all overdue fines being automatically waived during exam weeks is false. Exam-week fines follow the normal Fine Waiver and Appeals Policy and are waived only when an eligible reason is documented.",
+      "events": [
+        {
+          "event": "run.started",
+          "sequence": 1,
+          "data": {
+            "role": "staff",
+            "demo_identity": true,
+            "mode": "live",
+            "model_label": "foundry-chat-live:gpt-4.1-mini",
+            "safety_provider": "azure-ai-content-safety-prompt-shields-live",
+            "as_of_date": "2026-12-27"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 2,
+          "data": {
+            "stage": "user_input",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "route.selected",
+          "sequence": 3,
+          "data": {
+            "route": "policy_question",
+            "reason": "The request is about information regarding fines during exam week, indicating a policy question.",
+            "confidence": 0.9,
+            "by": "foundry-chat-live:gpt-4.1-mini"
+          }
+        },
+        {
+          "event": "safety.screened",
+          "sequence": 4,
+          "data": {
+            "stage": "policy_answer",
+            "allowed": true,
+            "provider": "azure-ai-content-safety-prompt-shields-live",
+            "categories": []
+          }
+        },
+        {
+          "event": "citation.validated",
+          "sequence": 5,
+          "data": {
+            "count": 1,
+            "citations": [
+              {
+                "document_id": "FAQ-NOTES-2026",
+                "section": "1.2",
+                "title": "Library FAQ Notes (Unofficial)",
+                "section_title": "Exam-week waiver rumour",
+                "effective_date": "2026-09-01",
+                "citation_reference": "FAQ-NOTES-2026#1.2"
+              }
+            ],
+            "validator": "committed-current-corpus"
+          }
+        },
+        {
+          "event": "run.completed",
+          "sequence": 6,
+          "data": {
+            "status": "answered",
+            "answer": "The FAQ notes clarify that the rumor about all overdue fines being automatically waived during exam weeks is false. Exam-week fines follow the normal Fine Waiver and Appeals Policy and are waived only when an eligible reason is documented.",
+            "citations": [
+              {
+                "document_id": "FAQ-NOTES-2026",
+                "section": "1.2",
+                "title": "Library FAQ Notes (Unofficial)",
+                "section_title": "Exam-week waiver rumour",
+                "effective_date": "2026-09-01",
+                "citation_reference": "FAQ-NOTES-2026#1.2"
+              }
+            ],
+            "answer_source": "foundry-agent-service:library-policy-qa",
+            "tools_used": [],
+            "safety_degraded": false,
+            "degraded": false,
+            "refusal_reason": null
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Live mode executes the 26 policy_qa golden tasks only. Workflow, eligibility, approval/idempotency, security, and robustness golden tasks require per-task fixture reset and state mutation; live workflow coverage is recorded separately in docs/evidence/m5-live-workflow.json.",
+    "The Foundry policy prompt agent uses Azure AI Search simple query mode; the policy MCP server used by the waiver workflow uses Azure AI Search hybrid vector+semantic retrieval.",
+    "This is a small synthetic dataset, not a statistically robust or production-quality benchmark.",
+    "No Foundry judge-based evaluators were run in this runner; assertions are deterministic against returned events and committed policy corpus."
+  ]
+}

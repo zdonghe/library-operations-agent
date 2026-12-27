@@ -45,6 +45,7 @@ def configure_observability(service_name: str, *, env: Mapping[str, str] | None 
         from azure.monitor.opentelemetry import configure_azure_monitor
         from opentelemetry.sdk.resources import Resource
 
+        logging.getLogger("azure").setLevel(logging.WARNING)
         configure_azure_monitor(
             connection_string=connection_string,
             resource=Resource.create({"service.name": service_name}),

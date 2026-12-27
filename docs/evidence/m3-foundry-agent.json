@@ -1,0 +1,18 @@
+{
+  "agentName": "library-policy-qa",
+  "model": "gpt-4.1-mini",
+  "projectEndpointHost": "loa-7ym66bhgbe6b6-foundry.services.ai.azure.com",
+  "searchEndpointHost": "loa-7ym66bhgbe6b6-search.search.windows.net",
+  "searchIndex": "library-policy-sections",
+  "searchConnectionConfigured": true,
+  "searchConnectionResolution": "env",
+  "tool": "azure_ai_search (simple, top_k=5)",
+  "instructionsCharacters": 1329,
+  "hasWriteTools": false,
+  "verificationStatus": "live-created-needs-invocation-evidence",
+  "searchConnectionId": "/subscriptions/d7f41200-7917-4828-9150-efb30ebb5be1/resourceGroups/rg-library-ops-dev3/providers/Microsoft.CognitiveServices/accounts/loa-7ym66bhgbe6b6-foundry/projects/library-ops/connections/library-policy-search",
+  "status": "succeeded",
+  "agentVersion": "4",
+  "createdAt": "2026-12-27T20:02:19+00:00",
+  "agentVersionId": "library-policy-qa:4"
+}
